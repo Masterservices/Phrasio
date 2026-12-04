@@ -1,0 +1,57 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Phrasio</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{background:var(--surface);color:var(--ink);font-family:var(--font-sans);overflow:hidden}
+  .cover{position:relative;height:288px;overflow:hidden}
+  .art{position:absolute;top:0;left:480px;width:480px;height:288px;overflow:hidden}
+  .art svg{display:block;width:480px;height:288px}
+  .brand{fill:var(--violet)}
+  .deep{fill:var(--ink)}
+  .s-said{fill:var(--surface)}
+  .s-mute{fill:var(--surface);opacity:.5}
+  .tint{fill:var(--violet-soft)}
+  .key{fill:var(--yellow)}
+  .mute{fill:var(--on-violet);opacity:.55}
+  .said{fill:var(--on-violet)}
+  .card{rx:var(--radius-lg)}
+  .sheet{rx:var(--radius-xl)}
+  .words{position:absolute;left:var(--space-8);right:var(--space-8);bottom:var(--space-8);max-width:440px}
+  .name{margin:0;font-size:104px;line-height:.92;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .tag{margin:var(--space-2) 0 0 4px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      violet 176×256 bled off the top (identity) · ink 256×200 (the scene screen; ink = night in light, flips in dark so it never vanishes) · violet-soft 176×80 (tint) · yellow only as one karaoke pill — ≈40% of 960×288
+  arrangement one tall violet slab with a night "screen" beside it, bottoms on one line space-8 above the edge, space-4 gutters
+  pattern     pills, from "pilules pour puces, boutons et mots karaoké": a subtitle written as pills on the night block (said = white, to come = white 55%, now = yellow), echoed as three pills cut into the slab
+  scales      pill height space-4 (rx 8 = half), pitch space-6, gutters space-4; corners radius-lg on blocks, radius-xl on the night screen
+-->
+<rect class="brand card" x="16" y="-24" width="176" height="256" rx="18"/>
+<rect class="tint card" x="16" y="248" width="176" height="64" rx="18"/>
+<rect class="deep sheet" x="208" y="56" width="256" height="200" rx="24"/>
+<rect class="said" x="40" y="176" width="56" height="16" rx="8"/>
+<rect class="key" x="104" y="176" width="64" height="16" rx="8"/>
+<rect class="mute" x="40" y="200" width="88" height="16" rx="8"/>
+<rect class="s-said" x="232" y="160" width="72" height="16" rx="8"/>
+<rect class="key" x="312" y="160" width="96" height="16" rx="8"/>
+<rect class="s-mute" x="232" y="184" width="40" height="16" rx="8"/>
+<rect class="s-mute" x="280" y="184" width="104" height="16" rx="8"/>
+<rect class="s-mute" x="232" y="216" width="136" height="8" rx="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Phrasio</h1>
+<p class="tag">Regarde. Comprends. Réutilise. Parle !</p>
+</div>
+</div>
+</body>
+</html>

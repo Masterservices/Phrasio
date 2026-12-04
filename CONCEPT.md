@@ -1,4 +1,4 @@
-# Phrasio Scènes — concept
+# Phrasio — concept
 
 Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend votre réponse.
 
@@ -99,3 +99,9 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 4. Ouvrir la leçon animée au chapitre qui enseigne l'expression du short (aujourd'hui : chapitre 1).
 5. Remplacer « Je l'ai dit » par une reconnaissance vocale dans l'application native.
 6. Synchroniser le carnet avec un compte (Neon), après le test.
+
+## 12. Charte graphique
+
+1. Phrasio est une application indépendante. Nom unique : « Phrasio ».
+2. La charte est dans `charte/` : `README.md` (règles), `tokens.json` (couleurs, typo, espaces, arrondis), `components/` (aperçus), `assets/Logos/`.
+3. Le prototype s'installe sur l'écran d'accueil sous le nom « Phrasio » (`prototype/manifest.webmanifest`, icônes `icon-*.png`).

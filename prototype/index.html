@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phrasio Scènes</title>
+<title>Phrasio</title>
+<meta name="application-name" content="Phrasio">
+<meta name="apple-mobile-web-app-title" content="Phrasio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#6c4bff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +24,11 @@ TYPE   : Plus Jakarta Sans 800 pour les répliques, 600/400 pour l'interface.
 LAYOUT : téléphone au centre ; à partir de 980px, le concept en colonne à gauche.
 */
 :root{color-scheme:light dark;--v:#6c4bff;--y:#ffd84a;--ok:#22c55e;--ko:#ef4444;
---bg:light-dark(#f3f0ff,#0d0a1a);--ink:light-dark(#18122e,#efeaff);--mut:light-dark(#5d5679,#a59dc4);--line:light-dark(#e4defa,#2c2550)}
+--bg:light-dark(#f3f0ff,#0d0a1a);--ink:light-dark(#18122e,#efeaff);--mut:light-dark(#5d5679,#a59dc4);--line:light-dark(#e4defa,#2c2550);
+/* Charte Phrasio : noms des jetons */
+--violet:var(--v);--on-violet:#fff;--yellow:var(--y);--on-yellow:#120d24;--night:#120d24;--ink-on-signal:#120d24;
+--ok-text:light-dark(#166534,#4ade80);--ko-text:light-dark(#b91c1c,#f87171);--scrim:rgba(18,13,36,.55);
+--radius-sm:12px;--radius-md:14px;--radius-lg:18px;--radius-xl:24px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -56,7 +67,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .ln{opacity:.55;transition:opacity .25s}.ln.cur,.lines:not(.many) .ln{opacity:1}
 .w{transition:color .12s}
 .w.k{background:linear-gradient(transparent 58%,rgba(108,75,255,.9) 58%);border-radius:3px}
-.w.on{color:var(--y)}
+.w.on{background:var(--yellow);color:var(--on-yellow);border-radius:999px;box-shadow:0 0 0 3px var(--yellow);text-shadow:none}
 .pron{font-size:14px;opacity:.85;margin-top:4px}
 .tr{margin-top:10px;align-self:flex-start;background:#fff;color:#18122e;font-weight:600;border-radius:14px;padding:5px 12px;font-size:16px;opacity:0;transform:translateY(6px);transition:.35s}
 .tr.show{opacity:1;transform:none}
@@ -66,8 +77,9 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .cta .ic{flex:none;width:34px;height:34px;border-radius:11px;background:var(--y);color:#18122e;display:grid;place-items:center}
 .opts{display:grid;gap:8px}
 .opts p{margin:0 0 2px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.opt{min-height:46px;border-radius:14px;padding:10px 14px;text-align:left;background:rgba(255,255,255,.93);color:#18122e;font-weight:600}
-.opt.ok{background:var(--ok);color:#fff}.opt.ko{background:var(--ko);color:#fff;animation:shake .35s}
+.opt{min-height:46px;border-radius:var(--radius-sm);padding:10px 14px;text-align:left;background:rgba(255,255,255,.93);color:#18122e;font-weight:600}
+.opt.ok{background:var(--ok);color:var(--ink-on-signal)}.opt.ko{background:var(--ko);color:var(--ink-on-signal);animation:shake .35s}
+.opt.ok::after{content:' · Juste';font-weight:800}.opt.ko::after{content:' · Faux';font-weight:800}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .rail{position:absolute;right:10px;bottom:104px;display:grid;gap:14px;justify-items:center}
 .rb{width:52px;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -112,7 +124,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .fc .m{color:var(--y);font-weight:700;margin-top:6px;min-height:24px}
 .fc .lnk{margin-top:8px;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.grade button{min-height:52px;border-radius:16px;background:#fff;color:#18122e;font-weight:700;font-size:14px}
+.grade [data-g=hard]{color:#b91c1c}.grade [data-g=known]{color:#166534}
+.grade button{min-height:52px;border-radius:var(--radius-md);background:#fff;color:#18122e;font-weight:700;font-size:14px}
 .chat{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:48%;padding-bottom:8px}
 .bub{max-width:85%;border-radius:18px;padding:8px 12px;background:rgba(255,255,255,.93);color:#18122e;font-weight:700;align-self:flex-start;animation:pop .25s}
 .bub small{display:block;font-weight:500;color:#5d5679}
@@ -135,7 +148,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <body>
 <div class="page">
  <section class="about" aria-label="Le concept">
-  <h1>Phrasio Scènes</h1>
+  <h1>Phrasio</h1>
   <p class="sub">Le short qui vous répond. Chaque phrase vit dans une scène, et la scène attend votre réponse.</p>
   <ol>
    <li><span class="n">1</span><div><b>Regarde</b><span>La photo devient une scène WebGL : profondeur, parallaxe, lumière qui suit la voix. Le texte s'allume mot à mot sur l'audio réel.</span></div></li>
@@ -144,7 +157,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
    <li><span class="n">0</span><div><b>Leçon animée</b><span>Avant les shorts : une leçon où un seul objet 3D se transforme à chaque chapitre (bouche, alphabet, carte, cadran, grille), avec la voix et les sous-titres mot à mot.</span></div></li>
    <li><span class="n">4</span><div><b>Parle</b><span>Écoute lente, puis vous redites. La carte entre dans le calendrier : 15 min, 1 jour, 3 jours, 1 semaine, 1 mois.</span></div></li>
   </ol>
-  <p class="src">Contenu réel : 50 extraits audio horodatés et 17 photos de la base Russtudy (Russe A1 et Français A1). Progression enregistrée sur cet appareil.</p>
+  <p class="src">Contenu réel : 50 extraits audio horodatés et 17 photos (Russe A1 et Français A1). Progression enregistrée sur cet appareil.</p>
  </section>
 
  <main class="app" id="app">
