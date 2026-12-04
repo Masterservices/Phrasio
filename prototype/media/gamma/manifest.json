@@ -1,0 +1,188 @@
+[
+ {
+  "word": "спасибо",
+  "lang": "ru",
+  "deck": "russe-a1",
+  "meaning": "merci",
+  "video": "media/gamma/ru/spasibo.mp4",
+  "duration": 15.69,
+  "clips": [
+   {
+    "t": [
+     1.64,
+     2.51
+    ],
+    "slow": [
+     3.25,
+     4.33
+    ],
+    "text": "Хорошо, спасибо.",
+    "tr": "Bien, merci.",
+    "source": "russtudy:khorosho-spasibo#0"
+   },
+   {
+    "t": [
+     5.07,
+     5.67
+    ],
+    "slow": [
+     6.3,
+     7.05
+    ],
+    "text": "Спасибо.",
+    "tr": "Merci.",
+    "source": "russtudy:spasibo#0"
+   },
+   {
+    "t": [
+     7.77,
+     8.42
+    ],
+    "slow": [
+     9.2,
+     10.01
+    ],
+    "text": "Нет, спасибо.",
+    "tr": "Non, merci.",
+    "source": "russtudy:net-spasibo#0"
+   },
+   {
+    "t": [
+     10.89,
+     11.45
+    ],
+    "slow": [
+     12.45,
+     13.15
+    ],
+    "text": "Спасибо!",
+    "tr": "Merci !",
+    "source": "russtudy:dialogue-rue#2"
+   }
+  ]
+ },
+ {
+  "word": "пожалуйста",
+  "lang": "ru",
+  "deck": "russe-a1",
+  "meaning": "s'il vous plaît · je vous en prie",
+  "video": "media/gamma/ru/pozhaluysta.mp4",
+  "duration": 17.07,
+  "clips": [
+   {
+    "t": [
+     1.66,
+     2.2
+    ],
+    "slow": [
+     2.91,
+     3.58
+    ],
+    "text": "Пожалуйста.",
+    "tr": "S’il vous plaît. / Je vous en prie.",
+    "source": "russtudy:pozhaluysta#0"
+   },
+   {
+    "t": [
+     4.28,
+     5.32
+    ],
+    "slow": [
+     6.07,
+     7.37
+    ],
+    "text": "Повторите, пожалуйста.",
+    "tr": "Répétez, s’il vous plaît.",
+    "source": "russtudy:povtorite#0"
+   },
+   {
+    "t": [
+     8.18,
+     9.26
+    ],
+    "slow": [
+     10.03,
+     11.38
+    ],
+    "text": "Медленно, пожалуйста.",
+    "tr": "Lentement, s’il vous plaît.",
+    "source": "russtudy:medlenno#0"
+   },
+   {
+    "t": [
+     12.18,
+     12.97
+    ],
+    "slow": [
+     13.74,
+     14.73
+    ],
+    "text": "Да, пожалуйста.",
+    "tr": "Oui, s’il vous plaît.",
+    "source": "russtudy:da-pozhaluysta#0"
+   }
+  ]
+ },
+ {
+  "word": "s’il vous plaît",
+  "lang": "fr",
+  "deck": "francais-a1",
+  "meaning": "please",
+  "video": "media/gamma/fr/s-il-vous-plait.mp4",
+  "duration": 21.19,
+  "clips": [
+   {
+    "t": [
+     1.66,
+     2.31
+    ],
+    "slow": [
+     3.09,
+     3.9
+    ],
+    "text": "S’il vous plaît.",
+    "tr": "Please.",
+    "source": "russtudy:s-il-vous-plait#0"
+   },
+   {
+    "t": [
+     4.72,
+     6.27
+    ],
+    "slow": [
+     7.03,
+     8.97
+    ],
+    "text": "Pouvez-vous répéter, s’il vous plaît ?",
+    "tr": "Could you repeat, please?",
+    "source": "russtudy:pouvez-vous-repeter#0"
+   },
+   {
+    "t": [
+     9.71,
+     11.47
+    ],
+    "slow": [
+     12.17,
+     14.37
+    ],
+    "text": "Je voudrais un café, s’il vous plaît.",
+    "tr": "I would like a coffee, please.",
+    "source": "russtudy:je-voudrais-un-cafe#0"
+   },
+   {
+    "t": [
+     15.18,
+     16.45
+    ],
+    "slow": [
+     17.23,
+     18.82
+    ],
+    "text": "L’addition, s’il vous plaît.",
+    "tr": "The bill, please.",
+    "source": "russtudy:l-addition#0"
+   }
+  ]
+ }
+]

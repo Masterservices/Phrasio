@@ -66,17 +66,29 @@ const Scene = (() => {
   const bgOf = (k) => DATA.bgs[k];
   if (!gl) {
     cv.style.display = 'none'; fb.style.display = 'block';
-    api.show = (k) => { const b = bgOf(k); fb.style.backgroundImage = `url("${b.src}")`; fb.style.backgroundColor = b.color; };
+    let vid = null;
+    api.show = (k) => {
+      const b = bgOf(k); fb.style.backgroundColor = b.color;
+      if (b.video) { vid = Object.assign(document.createElement('video'), { src: b.video, playsInline: true }); vid.style.cssText = 'width:100%;height:100%;object-fit:contain;background:#120d24'; fb.replaceChildren(vid); fb.style.backgroundImage = 'none'; }
+      else { vid = null; fb.replaceChildren(); fb.style.backgroundImage = `url("${b.src}")`; }
+    };
+    api.media = () => vid;
     Object.defineProperty(api, 'voice', { set() {} });
     return api;
   }
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const FS = `precision mediump float;varying vec2 v;
-uniform sampler2D uA,uB;uniform vec2 uRes,uSa,uSb,uPtr;uniform float uMix,uT,uVoice,uMood,uMotion;
+uniform sampler2D uA,uB;uniform vec2 uRes,uSa,uSb,uPtr;uniform float uMix,uT,uVoice,uMood,uMotion,uKa,uKb;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 vec2 cover(vec2 uv,vec2 im){float ra=uRes.x/uRes.y,ri=im.x/im.y;vec2 s=ra>ri?vec2(1.,ri/ra):vec2(ra/ri,1.);return (uv-.5)*s+.5;}
-vec3 tap(sampler2D t,vec2 im,vec2 uv,float sd){
+vec2 contain(vec2 uv,vec2 im){float ra=uRes.x/uRes.y,ri=im.x/im.y;vec2 s=ra>ri?vec2(ra/ri,1.):vec2(1.,ri/ra);return (uv-.5)*s+.5;}
+vec3 tap(sampler2D t,vec2 im,vec2 uv,float sd,float k){
+ if(k>.5){
+  vec2 c=contain(uv,im);
+  float out_=step(c.x,0.)+step(1.,c.x)+step(c.y,0.)+step(1.,c.y);
+  vec3 col=texture2D(t,clamp(c,.002,.998)).rgb;
+  return out_>0.?col*.28:col;}
  vec2 c=cover(uv,im);
  float z=1.07+.025*sin(uT*.09+sd)*uMotion+uVoice*.012;
  c=(c-.5)/z+.5;
@@ -88,8 +100,8 @@ vec3 tap(sampler2D t,vec2 im,vec2 uv,float sd){
 void main(){
  vec2 uv=v;float ko=max(-uMood,0.),ok=max(uMood,0.);
  vec2 jit=vec2(ko*.008*sin(uT*41.),0.);
- vec3 a=vec3(tap(uA,uSa,uv+jit,0.).r,tap(uA,uSa,uv,0.).g,tap(uA,uSa,uv-jit,0.).b);
- vec3 b=tap(uB,uSb,uv,1.7);
+ vec3 a=vec3(tap(uA,uSa,uv+jit,0.,uKa).r,tap(uA,uSa,uv,0.,uKa).g,tap(uA,uSa,uv-jit,0.,uKa).b);
+ vec3 b=tap(uB,uSb,uv,1.7,uKb);
  float nz=n(uv*5.+uT*.1)*.7+n(uv*13.)*.3;
  float e=uMix*1.3-.15;
  float m=1.-smoothstep(e-.07,e+.07,nz);
@@ -112,7 +124,7 @@ void main(){
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const k of ['uA', 'uB', 'uRes', 'uSa', 'uSb', 'uPtr', 'uMix', 'uT', 'uVoice', 'uMood', 'uMotion']) U[k] = gl.getUniformLocation(pr, k);
+  const U = {}; for (const k of ['uA', 'uB', 'uRes', 'uSa', 'uSb', 'uPtr', 'uMix', 'uT', 'uVoice', 'uMood', 'uMotion', 'uKa', 'uKb']) U[k] = gl.getUniformLocation(pr, k);
   gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   const cache = new Map();
@@ -149,6 +161,7 @@ void main(){
     B = t; mix = 0;
   };
   api.preload = (k) => { if (k) tex(k); };
+  api.media = (k) => tex(k).media;
   api.mood = (m) => { mood = m; };
   Object.defineProperty(api, 'voice', { set(v) { voice += (v - voice) * .25; } });
   function upload(t, unit) {
@@ -169,6 +182,7 @@ void main(){
     upload(A, gl.TEXTURE0); upload(B || A, gl.TEXTURE1);
     gl.uniform2f(U.uRes, w, h); gl.uniform2f(U.uSa, A.w, A.h); gl.uniform2f(U.uSb, (B || A).w, (B || A).h);
     gl.uniform2f(U.uPtr, ptr[0], ptr[1]); gl.uniform1f(U.uMix, B ? mix : 0); gl.uniform1f(U.uT, T);
+    gl.uniform1f(U.uKa, A.media ? 1 : 0); gl.uniform1f(U.uKb, (B || A).media ? 1 : 0);
     gl.uniform1f(U.uVoice, voice); gl.uniform1f(U.uMood, mood); gl.uniform1f(U.uMotion, reduce ? 0 : 1);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
@@ -242,7 +256,16 @@ let order = [], cur = -1, io = null;
 function buildFeed() {
   const seen = (s) => (P.seen[s.id] ? 1 : 0);
   order = deck.shorts.map((s, i) => [s, i]).sort((a, b) => seen(a[0]) - seen(b[0]) || a[1] - b[1]).map((x) => x[0]);
+  (DATA.gamma || []).filter((g) => g.deck === deck.id).forEach((g, k) =>
+    order.splice(Math.min(order.length, 2 + k * 4), 0, { gamma: g, id: 'gamma:' + g.word, bg: 'gamma:' + g.video }));
   feed.innerHTML = order.map((s, i) => {
+    if (s.gamma) return `<section class="slide" data-i="${i}" aria-label="${esc(s.gamma.word)} : ${s.gamma.clips.length} phrases">
+  <div class="act"></div>
+  <div class="rail">
+   <button class="rb" data-a="replay"><i>${I.replay}</i>Rejouer</button>
+   <button class="rb" data-a="gsave" aria-pressed="${gSaved(s)}"><i>${I.save}</i>Carnet</button>
+  </div>
+ </section>`;
     const b = DATA.bgs[s.bg];
     return `<section class="slide" data-i="${i}" aria-label="${esc(s.lines[0].tr)}">
   <div class="top"><span class="chip">${esc(THEMES[s.theme] || s.theme)} · ${esc(deck.level)}</span><ol class="steps" aria-label="Étapes">${['Regarde', 'Comprends', 'Réutilise', 'Parle'].map((n) => `<li>${n}</li>`).join('')}</ol></div>
@@ -265,10 +288,26 @@ function buildFeed() {
 }
 const slideEl = (i) => feed.children[i];
 const stepOf = (s) => P.done[s.id] || 0;
+const gIds = (s) => [...new Set(s.gamma.clips.map((c) => c.source.split(':')[1].split('#')[0]))].filter((id) => deck.shorts.some((x) => x.id === id));
+const gSaved = (s) => gIds(s).every((id) => P.cards[id]);
+let gv = null;
+function stopVideo() { if (gv) { gv.pause(); gv.muted = true; gv.onended = null; gv = null; } }
+function playGamma(i) {
+  const s = order[i], v = Scene.media(s.bg);
+  stopVideo(); if (!v) return;
+  gv = v; v.loop = false; v.muted = false; v.currentTime = 0;
+  v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  v.onended = () => { if (order[cur] !== s) return; if (!P.seen[s.id]) award(5); P.seen[s.id] = (P.seen[s.id] || 0) + 1; persist(); paint(i); };
+}
 function setStep(s, n) { if (n > stepOf(s)) { P.done[s.id] = n; persist(); } paint(order.indexOf(s)); }
 const keyBox = (s) => `<div class="cta" style="display:block;margin-bottom:8px"><b>${esc(s.key)}</b> — ${esc(s.keyMeaning)}<small>${esc(s.note)}</small></div>`;
 function paint(i) {
   const s = order[i], el = slideEl(i), st = stepOf(s);
+  if (s.gamma) {
+    el.querySelector('[data-a=gsave]').setAttribute('aria-pressed', gSaved(s));
+    el.querySelector('.act').innerHTML = P.seen[s.id] ? `<button class="cta" data-a="gsave"><span class="ic">${I.save}</span><span>Un mot, ${s.gamma.clips.length} phrases<small>${gSaved(s) ? 'Phrases dans le carnet. Glisse vers le haut.' : 'Ajoute ces phrases au carnet de révision.'}</small></span></button>` : '';
+    return;
+  }
   el.querySelectorAll('.steps li').forEach((li, k) => li.classList.toggle('ok', k < st));
   el.querySelector('.tr').classList.toggle('show', st >= 1);
   el.querySelector('[data-a=save]').setAttribute('aria-pressed', !!P.cards[s.id]);
@@ -287,8 +326,10 @@ function paint(i) {
 function activate(i) {
   if (i === cur || $('#start') || !order[i]) return;
   cur = i; const s = order[i];
+  stopVideo(); stopAudio();
   Scene.show(s.bg); Scene.preload(order[i + 1]?.bg); Scene.preload(order[i + 2]?.bg);
-  paint(i); listen(i);
+  paint(i);
+  if (s.gamma) playGamma(i); else listen(i);
 }
 async function listen(i, rate = 1) {
   const s = order[i], el = slideEl(i);
@@ -304,6 +345,11 @@ feed.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const i = +b.closest('.slide').dataset.i, s = order[i], a = b.dataset.a;
   if (i !== cur) return;
+  if (s.gamma) {
+    if (a === 'replay') playGamma(i);
+    else if (a === 'gsave') { gIds(s).forEach(saveCard); Scene.mood(1); paint(i); }
+    return;
+  }
   if (a === 'listen' || a === 'replay') listen(i);
   else if (a === 'slow') listen(i, .7);
   else if (a === 'save') { if (P.cards[s.id]) delete P.cards[s.id]; else saveCard(s.id); persist(); updateDue(); paint(i); }
@@ -435,7 +481,7 @@ function renderProfile() {
 /* ---------- navigation ---------- */
 function show(id) { document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === id)); }
 function tab(t) {
-  stopAudio();
+  stopAudio(); stopVideo();
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
   show(t);
   if (t === 'feed') { const i = cur; cur = -1; activate(Math.max(0, i)); }
@@ -451,8 +497,12 @@ addEventListener('keydown', (e) => {
   slideEl(Math.max(0, Math.min(order.length - 1, cur + (e.key === 'ArrowDown' ? 1 : -1))))?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 });
 
-fetch('data.json').then((r) => r.json()).then((d) => {
+fetch('data.json').then((r) => r.json()).then(async (d) => {
   DATA = d;
+  try {
+    DATA.gamma = await fetch('media/gamma/manifest.json').then((r) => (r.ok ? r.json() : []));
+    for (const g of DATA.gamma) DATA.bgs['gamma:' + g.video] = { video: g.video, color: '#120d24' };
+  } catch (e) { DATA.gamma = []; }
   const last = store.last ?? 0;
   $(`#pick [data-deck="${last}"]`)?.setAttribute('aria-pressed', 'true');
   Scene.show(DATA.decks[last].shorts[0].bg);

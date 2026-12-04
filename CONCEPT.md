@@ -23,6 +23,7 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 | Shorts Russtudy | dépôt `Russtudy`, `public/elearning/shorts` | 50 MP3 (voix du cours), horodatage par réplique, 17 photos 576 × 1024 | Voix modèle, propre et lente. Utilisé dans le prototype. |
 | File « gamma » | laptop `oussama-s550cb` | Par mot fréquent : 8 extraits YouTube validés par un juge IA, short de 33 à 40 s (140 prêts, 71 fr, 69 ru) | Voix réelles, accents variés. Étape « Entends-le partout ». |
 | Cours animé Russtudy | dépôt `Russtudy`, `public/cours-anime` | Moteur Three.js, scènes `alphabet`, `bouche`, `cadran`, `carte`, `grille`, 6 leçons | Leçon animée liée à chaque short (champ `lesson`). |
+| Exemples gamma locaux | `prototype/media/gamma/` | 3 shorts « un mot, plusieurs phrases » (спасибо, пожалуйста, s'il vous plaît), faits par `scripts/gamma-local.py` à partir des audios Russtudy | Démonstration du format gamma en attendant les clips YouTube du laptop. |
 | Vidéos `public/videos`, `public/assets/video` | dépôt `Russtudy` | Promotion, partenaires | Hors e-learning. Non utilisées. |
 
 ## 4. Parcours d'un short (25 à 60 s)
@@ -77,6 +78,9 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 
 1. Le moteur lit `video` comme une texture. Le champ `t` borne la phrase.
 2. Le texte karaoké utilise `t` comme une réplique Russtudy.
+
+3. Le prototype lit déjà `media/gamma/manifest.json`. Il insère une diapositive vidéo tous les 4 shorts. Champ `slow` : la deuxième écoute, à ×0,8.
+4. Une vidéo s'affiche en cadrage « contain », sans déformation de profondeur. Le texte gravé reste net.
 
 ## 10. Étapes suivantes
 
