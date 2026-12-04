@@ -23,7 +23,7 @@ COLOUR : violet Phrasio #6c4bff dominant, nuit #120d24 en support, jaune #ffd84a
 TYPE   : Plus Jakarta Sans 800 pour les répliques, 600/400 pour l'interface.
 LAYOUT : téléphone au centre ; à partir de 980px, le concept en colonne à gauche.
 */
-:root{color-scheme:light dark;--v:#6c4bff;--y:#ffd84a;--ok:#22c55e;--ko:#ef4444;
+:root{color-scheme:light dark;--v:#6439fc;--v2:#a667fc;--y:#fed412;--ok:#22c55e;--ko:#ef4444;
 --bg:light-dark(#f3f0ff,#0d0a1a);--ink:light-dark(#18122e,#efeaff);--mut:light-dark(#5d5679,#a59dc4);--line:light-dark(#e4defa,#2c2550);
 /* Charte Phrasio : noms des jetons */
 --violet:var(--v);--on-violet:#fff;--yellow:var(--y);--on-yellow:#120d24;--night:#120d24;--ink-on-signal:#120d24;
@@ -103,8 +103,9 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .item b{display:block;font-size:16px}.item span{font-size:13px;color:#cfc6f2}
 .pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.12);white-space:nowrap}
 .pill.due{background:var(--y);color:#18122e}
-.big{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:52px;border-radius:999px;background:var(--v);color:#fff;font-weight:700;margin:14px 0}
+.big{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:52px;border-radius:999px;background:linear-gradient(90deg,var(--v) 35%,var(--v2));color:#fff;font-weight:700;margin:14px 0;box-shadow:0 10px 24px rgba(100,57,252,.35)}
 .big:disabled{opacity:.45;cursor:default}
+.big[hidden]{display:none}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .stat{background:rgba(255,255,255,.08);border-radius:18px;padding:12px}
 .stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13px;color:#cfc6f2}
@@ -124,13 +125,43 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .fc .m{color:var(--y);font-weight:700;margin-top:6px;min-height:24px}
 .fc .lnk{margin-top:8px;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.grade [data-g=hard]{color:#b91c1c}.grade [data-g=known]{color:#166534}
-.grade button{min-height:52px;border-radius:var(--radius-md);background:#fff;color:#18122e;font-weight:700;font-size:14px}
 .chat{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:48%;padding-bottom:8px}
 .bub{max-width:85%;border-radius:18px;padding:8px 12px;background:rgba(255,255,255,.93);color:#18122e;font-weight:700;align-self:flex-start;animation:pop .25s}
 .bub small{display:block;font-weight:500;color:#5d5679}
 .bub.me{align-self:flex-end;background:var(--v);color:#fff}.bub.me small{color:#e3dcff}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
+
+/* ---- Charte Phrasio : écrans clairs (maquette officielle) ---- */
+.panel{--ink:#0e0b42;--mut:#55537a;color:var(--ink);background:radial-gradient(circle at 95% 2%,rgba(84,191,253,.28),transparent 38%),radial-gradient(circle at -10% 55%,rgba(166,103,252,.22),transparent 42%),radial-gradient(circle at 110% 95%,rgba(100,57,252,.14),transparent 40%),#f6f3ff}
+.panel h2{font-weight:800;letter-spacing:-.01em}
+.panel .lead,.panel .item span,.panel .stat span,.panel .tl li span{color:var(--mut)}
+.panel .item,.panel .stat,.panel .tl li,.card{background:#fff;border:0;box-shadow:0 8px 24px rgba(100,57,252,.12)}
+.panel .item{border-radius:16px}.panel .stat{border-radius:16px}
+.panel .pill{background:#e8e3fe;color:#5a2ef0}.panel .pill.due{background:var(--y);color:#0e0b42}
+.panel .bar{background:#e8e3fe;height:8px;border-radius:999px}.panel .bar i{background:linear-gradient(90deg,var(--v),var(--v2));border-radius:999px}
+.panel .seg button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #e6e0fb}
+.panel .seg button[aria-pressed=true]{background:#e8e3fe;color:#5a2ef0;box-shadow:inset 0 0 0 1.5px var(--v)}
+.panel .tl li{grid-template-columns:20px 1fr auto;border-radius:16px;padding:12px}
+.panel .tl li::before{width:12px;height:12px;justify-self:center;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--c)}
+.panel .tl b{font-size:15px}
+.panel .reset{background:#fff;color:#b91c1c;box-shadow:inset 0 0 0 1.5px #e6e0fb}
+.card{display:flex;align-items:center;gap:12px;border-radius:24px;padding:16px;margin:14px 0}
+.card .flame{width:38px;height:38px;color:#faa122;fill:currentColor;stroke:none}
+.card b{flex:1;font-size:17px;line-height:1.2}
+.xpb{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--v);border-radius:999px;padding:3px 9px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.tiles .stat{text-align:center;padding:12px 4px}
+.tiles .stat svg{width:24px;height:24px;stroke-width:2.2}
+.tiles .stat b{font-size:19px;font-weight:800;margin-top:4px}.tiles .stat span{font-size:11px}
+.app[data-light] .tabs{background:#fff;color:#55537a;box-shadow:0 -4px 20px rgba(100,57,252,.1);border-radius:24px 24px 0 0}
+.app[data-light] .tab{opacity:1}.app[data-light] .tab[aria-selected=true]{color:#5a2ef0}
+.fc{background:#fff;color:#0e0b42;border:0;box-shadow:0 12px 32px rgba(14,11,36,.25)}
+.fc .m{color:#5a2ef0}
+.fc .lnk{color:#5a2ef0}
+.grade{display:flex;justify-content:center;gap:22px}
+.grade button{background:none;min-height:0;color:#0e0b42;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600}
+.grade button::before{width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(100,57,252,.18);display:grid;place-items:center;font-size:26px;font-weight:800}
+.grade [data-g=hard]::before{content:"✕";color:#f03e3d}.grade [data-g=again]::before{content:"?";color:#faa122}.grade [data-g=known]::before{content:"✓";color:#40b780}
 .lesson{position:absolute;inset:0;z-index:6;background:#07060c}
 .lesson[hidden]{display:none}
 .lesson iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

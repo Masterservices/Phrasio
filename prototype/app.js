@@ -7,7 +7,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const MIN = 6e4, DAY = 864e5;
 const LADDER = [15 * MIN, DAY, 3 * DAY, 7 * DAY, 30 * DAY, 90 * DAY, 150 * DAY];
-const LADDER_COL = ['#38bdf8', '#38bdf8', '#fbbf24', '#fbbf24', '#a78bfa', '#a78bfa', '#22c55e'];
+/* Charte : paliers courts bleu, moyens ambre, longs violet. */
+const LADDER_COL = ['#0a9fd0', '#0a9fd0', '#fdba23', '#fdba23', '#fdba23', '#882ffe', '#882ffe'];
 const THEMES = { saluer: 'Saluer', converser: 'Prendre des nouvelles', 'se-presenter': 'Se présenter', politesse: 'Politesse', comprendre: 'Comprendre', acheter: 'Acheter', heure: "Demander l'heure", cafe: 'Au café', dialogue: 'Dialogue' };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const I = {
@@ -20,6 +21,8 @@ const I = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
   cube: '<svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
+  flame: '<svg class="flame" viewBox="0 0 24 24"><path d="M12 2c1 3.5 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5.2 2 1 3.5 2.5 4C11 8 11 5 12 2z"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>',
 };
 
 /* ---------- mémoire locale ---------- */
@@ -430,7 +433,8 @@ const byId = (id) => deck.shorts.find((s) => s.id === id);
 function renderReview() {
   const cards = Object.entries(P.cards).filter(([id]) => byId(id)).sort((a, b) => a[1].due - b[1].due);
   const due = dueList().filter(byId), n = streak();
-  $('#review').innerHTML = `<div class="panel"><h2>Mon calendrier</h2><p class="lead">${n} jour${n > 1 ? 's' : ''} de suite · ${cards.length} carte${cards.length > 1 ? 's' : ''} dans le carnet</p>
+  $('#review').innerHTML = `<div class="panel"><h2>Mon calendrier</h2><p class="lead">${cards.length} carte${cards.length > 1 ? 's' : ''} dans le carnet</p>
+  <div class="card">${I.flame}<b>${n} jour${n > 1 ? 's' : ''}<br>de suite${n ? ' !' : ''}</b><span class="xpb">${P.xp} XP</span></div>
   <button class="big" id="go" ${due.length ? '' : 'disabled'}>${due.length ? `Réviser maintenant (${due.length})` : 'Rien à réviser pour le moment'}</button>
   <h3>Prochaine révision</h3>
   ${cards.length ? `<ol class="tl">${cards.map(([id, c]) => { const s = byId(id); return `<li style="--c:${LADDER_COL[c.step]}"><div><b lang="${deck.target}">${esc(s.key)}</b><span>${esc(s.keyMeaning)}</span></div><span class="pill${c.due <= Date.now() ? ' due' : ''}">${rel(c.due)}</span></li>`; }).join('')}</ol>` : '<p class="lead">Ton carnet est vide. Termine un short ou touche « Carnet » pour y ajouter une expression.</p>'}
@@ -438,7 +442,7 @@ function renderReview() {
   $('#go').onclick = () => due.length && runReview(due);
 }
 function runReview(ids) {
-  stopAudio(); show('play');
+  stopAudio(); show('play'); $('.app').removeAttribute('data-light');
   const v = $('#play'); let k = 0;
   const step = () => {
     if (k >= ids.length) { tab('review'); return; }
@@ -465,23 +469,25 @@ function runReview(ids) {
 function renderProfile() {
   const today = P.days[dayKey(Date.now())] || 0, goal = 30, q = P.quiz.t ? Math.round(P.quiz.r / P.quiz.t * 100) : 0;
   $('#profile').innerHTML = `<div class="panel"><h2>Profil</h2><p class="lead">${esc(deck.title)}</p>
+  <div class="card">${I.flame}<b>${streak()} jour${streak() > 1 ? 's' : ''}<br>de suite</b><span class="xpb">+${today} XP</span></div>
   <div class="stat"><span>Objectif du jour</span><b>${today} / ${goal} XP</b><div class="bar"><i style="width:${Math.min(100, today / goal * 100)}%"></i></div></div>
-  <div class="stats">
-   <div class="stat"><b>${P.xp}</b><span>XP au total</span></div>
-   <div class="stat"><b>${streak()}</b><span>jours de suite</span></div>
-   <div class="stat"><b>${Object.keys(P.seen).length}/${deck.shorts.length}</b><span>shorts regardés</span></div>
-   <div class="stat"><b>${q} %</b><span>réponses justes</span></div>
+  <h3>Mes statistiques</h3>
+  <div class="tiles">
+   <div class="stat"><i style="color:#1181fd">${I.play}</i><b>${Object.keys(P.seen).length}</b><span>Shorts vus</span></div>
+   <div class="stat"><i style="color:#40b780">${I.check}</i><b>${q}%</b><span>Réussite</span></div>
+   <div class="stat"><i style="color:#faa122">${I.trophy}</i><b>${P.xp}</b><span>XP</span></div>
+   <div class="stat"><i style="color:#6439fc">${I.save}</i><b>${Object.keys(P.cards).length}</b><span>Cartes</span></div>
   </div>
   <h3>Parcours</h3>
   <div class="seg">${DATA.decks.map((d, i) => `<button data-deck="${i}" aria-pressed="${d === deck}">${esc(d.title.split('—')[0].trim())}</button>`).join('')}</div>
   <h3>Sur cet appareil</h3>
   <p class="lead">La progression reste dans ce navigateur. Elle ne passe sur aucun serveur.</p>
-  <button class="big" id="reset" style="background:rgba(255,255,255,.12)">Remettre ce parcours à zéro</button></div>`;
+  <button class="big reset" id="reset">Remettre ce parcours à zéro</button></div>`;
   $('#profile .seg').onclick = (e) => { const b = e.target.closest('[data-deck]'); if (b) { useDeck(+b.dataset.deck); tab('profile'); } };
   $('#reset').onclick = (e) => {
     const b = e.currentTarget;
     if (b.dataset.c) { delete store[deck.id]; persist(); useDeck(DATA.decks.indexOf(deck)); tab('profile'); }
-    else { b.dataset.c = 1; b.textContent = 'Confirmer : tout effacer pour ce parcours'; b.style.background = 'var(--ko)'; }
+    else { b.dataset.c = 1; b.textContent = 'Confirmer : tout effacer pour ce parcours'; b.style.background = '#b91c1c'; b.style.color = '#fff'; }
   };
 }
 
@@ -507,6 +513,7 @@ function tab(t) {
   closeLesson();
   stopAudio(); stopVideo();
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
+  $('.app').toggleAttribute('data-light', t !== 'feed');
   show(t);
   if (t === 'feed') { const i = cur; cur = -1; activate(Math.max(0, i)); }
   if (t === 'stories') renderStories();
