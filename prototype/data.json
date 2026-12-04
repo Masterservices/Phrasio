@@ -1,0 +1,1369 @@
+{
+ "decks": [
+  {
+   "id": "russe-a1",
+   "target": "ru",
+   "ui": "fr",
+   "level": "A1",
+   "title": "Russe A1 — débutant complet",
+   "shorts": [
+    {
+     "id": "zdravstvuyte",
+     "theme": "saluer",
+     "key": "Здравствуйте",
+     "keyMeaning": "le bonjour poli",
+     "note": "À un inconnu, un adulte, un professeur. Le premier « в » ne se prononce pas.",
+     "pron": "zdrastvouïtié",
+     "bg": "saint-basile",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/zdravstvuyte.mp3",
+     "duration": 0.914,
+     "lines": [
+      {
+       "text": "Здравствуйте!",
+       "tr": "Bonjour !",
+       "t": [
+        0,
+        0.71
+       ]
+      }
+     ]
+    },
+    {
+     "id": "privet",
+     "theme": "saluer",
+     "key": "Привет",
+     "keyMeaning": "salut, entre amis",
+     "note": "Réservé aux amis et aux personnes de votre âge. Jamais à un professeur.",
+     "pron": "priviet, Anna",
+     "bg": "sourire",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/privet.mp3",
+     "duration": 1.045,
+     "lines": [
+      {
+       "text": "Привет, Анна!",
+       "tr": "Salut, Anna !",
+       "t": [
+        0.06,
+        0.85
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kak-dela",
+     "theme": "converser",
+     "key": "Как дела",
+     "keyMeaning": "mot à mot : comment vont les affaires",
+     "note": "La question qui suit le bonjour. Version polie : Как ваши дела?",
+     "pron": "kak diéla",
+     "bg": "etudiantes",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/kak-dela.mp3",
+     "duration": 0.731,
+     "lines": [
+      {
+       "text": "Как дела?",
+       "tr": "Comment ça va ?",
+       "t": [
+        0.036,
+        0.536
+       ]
+      }
+     ]
+    },
+    {
+     "id": "khorosho-spasibo",
+     "theme": "converser",
+     "key": "Хорошо",
+     "keyMeaning": "bien",
+     "note": "La réponse complète et naturelle à Как дела?",
+     "pron": "kharacho, spassiba",
+     "bg": "cafe",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/khorosho-spasibo.mp3",
+     "duration": 1.097,
+     "lines": [
+      {
+       "text": "Хорошо, спасибо.",
+       "tr": "Bien, merci.",
+       "t": [
+        0.04,
+        0.91
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kak-vas-zovut",
+     "theme": "se-presenter",
+     "key": "вас",
+     "keyMeaning": "vous, la forme polie",
+     "note": "Вас va avec Здравствуйте. Entre amis : Как тебя зовут?",
+     "pron": "kak vaz zavout",
+     "bg": "poignee",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/kak-vas-zovut.mp3",
+     "duration": 0.888,
+     "lines": [
+      {
+       "text": "Как вас зовут?",
+       "tr": "Comment vous appelez-vous ?",
+       "t": [
+        0.036,
+        0.706
+       ]
+      }
+     ]
+    },
+    {
+     "id": "menya-zovut",
+     "theme": "se-presenter",
+     "key": "Меня зовут",
+     "keyMeaning": "mot à mot : on m’appelle",
+     "note": "Apprenez la formule comme un seul bloc, puis ajoutez votre prénom.",
+     "pron": "miénia zavout Anna",
+     "bg": "sourire",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/menya-zovut.mp3",
+     "duration": 1.176,
+     "lines": [
+      {
+       "text": "Меня зовут Анна.",
+       "tr": "Je m’appelle Anna.",
+       "t": [
+        0,
+        1.01
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ochen-priyatno",
+     "theme": "se-presenter",
+     "key": "приятно",
+     "keyMeaning": "agréable",
+     "note": "Juste après l’échange des prénoms. Identique pour un homme et une femme.",
+     "pron": "otchen priyatna",
+     "bg": "poignee",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/ochen-priyatno.mp3",
+     "duration": 1.149,
+     "lines": [
+      {
+       "text": "Очень приятно!",
+       "tr": "Enchanté !",
+       "t": [
+        0.06,
+        0.94
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spasibo",
+     "theme": "politesse",
+     "key": "Спасибо",
+     "keyMeaning": "merci",
+     "note": "Le « о » final, non accentué, se prononce « a ».",
+     "pron": "spassiba",
+     "bg": "bibliotheque",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/spasibo.mp3",
+     "duration": 0.731,
+     "lines": [
+      {
+       "text": "Спасибо.",
+       "tr": "Merci.",
+       "t": [
+        0,
+        0.6
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pozhaluysta",
+     "theme": "politesse",
+     "key": "Пожалуйста",
+     "keyMeaning": "s’il vous plaît, et aussi « de rien »",
+     "note": "Un seul mot pour demander et pour répondre à Спасибо.",
+     "pron": "pajalsta",
+     "bg": "cafe",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/pozhaluysta.mp3",
+     "duration": 0.731,
+     "lines": [
+      {
+       "text": "Пожалуйста.",
+       "tr": "S’il vous plaît. / Je vous en prie.",
+       "t": [
+        0.06,
+        0.6
+       ]
+      }
+     ]
+    },
+    {
+     "id": "do-svidaniya",
+     "theme": "saluer",
+     "key": "До свидания",
+     "keyMeaning": "mot à mot : jusqu’à la rencontre",
+     "note": "Poli et toujours correct, comme Здравствуйте à l’arrivée.",
+     "pron": "da svidania",
+     "bg": "couchant",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/do-svidaniya.mp3",
+     "duration": 0.94,
+     "lines": [
+      {
+       "text": "До свидания!",
+       "tr": "Au revoir !",
+       "t": [
+        0.06,
+        0.73
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dialogue-rencontre",
+     "theme": "dialogue",
+     "key": "Меня зовут",
+     "keyMeaning": "je m’appelle",
+     "note": "Votre première conversation, d’un bout à l’autre. Jouez les deux rôles à voix haute.",
+     "pron": null,
+     "bg": "kremlin",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/dialogue-rencontre.mp3",
+     "duration": 7.445,
+     "lines": [
+      {
+       "text": "Здравствуйте!",
+       "tr": "Bonjour !",
+       "t": [
+        0,
+        0.71
+       ]
+      },
+      {
+       "text": "Как дела?",
+       "tr": "Comment ça va ?",
+       "t": [
+        1.08,
+        1.55
+       ]
+      },
+      {
+       "text": "Хорошо, спасибо.",
+       "tr": "Bien, merci.",
+       "t": [
+        2.01,
+        2.95
+       ]
+      },
+      {
+       "text": "Как вас зовут?",
+       "tr": "Comment vous appelez-vous ?",
+       "t": [
+        3.32,
+        4
+       ]
+      },
+      {
+       "text": "Меня зовут Карим.",
+       "tr": "Je m’appelle Karim.",
+       "t": [
+        4.34,
+        5.24
+       ]
+      },
+      {
+       "text": "Очень приятно!",
+       "tr": "Enchanté !",
+       "t": [
+        5.54,
+        6.32
+       ]
+      },
+      {
+       "text": "До свидания!",
+       "tr": "Au revoir !",
+       "t": [
+        6.54,
+        7.24
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dobroe-utro",
+     "theme": "saluer",
+     "key": "Доброе утро",
+     "keyMeaning": "mot à mot : bon matin",
+     "note": "Jusqu’à midi environ. Ensuite, on passe à Добрый день.",
+     "pron": "dobroïé outra",
+     "bg": "envol",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/dobroe-utro.mp3",
+     "duration": 0.914,
+     "lines": [
+      {
+       "text": "Доброе утро.",
+       "tr": "Bonjour, le matin.",
+       "t": [
+        0,
+        0.77
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dobryy-den",
+     "theme": "saluer",
+     "key": "Добрый день",
+     "keyMeaning": "mot à mot : bon jour",
+     "note": "Poli, plus court que Здравствуйте, et toujours correct.",
+     "pron": "dobry dién",
+     "bg": "kremlin",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/dobryy-den.mp3",
+     "duration": 0.862,
+     "lines": [
+      {
+       "text": "Добрый день.",
+       "tr": "Bonjour, en journée.",
+       "t": [
+        0.06,
+        0.73
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dobryy-vecher",
+     "theme": "saluer",
+     "key": "Добрый вечер",
+     "keyMeaning": "mot à mot : bon soir",
+     "note": "À partir de la fin d’après-midi, en arrivant quelque part.",
+     "pron": "dobry viétcher",
+     "bg": "neva",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/dobryy-vecher.mp3",
+     "duration": 0.94,
+     "lines": [
+      {
+       "text": "Добрый вечер.",
+       "tr": "Bonsoir.",
+       "t": [
+        0.06,
+        0.75
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ya-iz-tunisa",
+     "theme": "se-presenter",
+     "key": "Я из",
+     "keyMeaning": "je viens de…",
+     "note": "Я из + lieu. De Moscou : Я из Москвы.",
+     "pron": "ya iz Tounissa",
+     "bg": "couchant",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/ya-iz-tunisa.mp3",
+     "duration": 1.045,
+     "lines": [
+      {
+       "text": "Я из Туниса.",
+       "tr": "Je viens de Tunisie.",
+       "t": [
+        0,
+        0.84
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ya-student",
+     "theme": "se-presenter",
+     "key": "студент",
+     "keyMeaning": "étudiant",
+     "note": "Pas de verbe « être » au présent en russe. Une femme dit : Я студентка.",
+     "pron": "ya stoudiént",
+     "bg": "equipe",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/ya-student.mp3",
+     "duration": 0.784,
+     "lines": [
+      {
+       "text": "Я студент.",
+       "tr": "Je suis étudiant.",
+       "t": [
+        0.06,
+        0.62
+       ]
+      }
+     ]
+    },
+    {
+     "id": "izvinite",
+     "theme": "politesse",
+     "key": "Извините",
+     "keyMeaning": "excusez-moi, forme polie",
+     "note": "Pour aborder quelqu’un dans la rue ou le métro : Извините, пожалуйста.",
+     "pron": "izvinitié",
+     "bg": "metro",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/izvinite.mp3",
+     "duration": 0.705,
+     "lines": [
+      {
+       "text": "Извините.",
+       "tr": "Excusez-moi.",
+       "t": [
+        0.06,
+        0.59
+       ]
+      }
+     ]
+    },
+    {
+     "id": "povtorite",
+     "theme": "comprendre",
+     "key": "Повторите",
+     "keyMeaning": "répétez",
+     "note": "La phrase qui sauve quand on n’a pas compris.",
+     "pron": "paftaritié, pajalsta",
+     "bg": "classe",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/povtorite.mp3",
+     "duration": 1.28,
+     "lines": [
+      {
+       "text": "Повторите, пожалуйста.",
+       "tr": "Répétez, s’il vous plaît.",
+       "t": [
+        0.04,
+        1.08
+       ]
+      }
+     ]
+    },
+    {
+     "id": "medlenno",
+     "theme": "comprendre",
+     "key": "Медленно",
+     "keyMeaning": "lentement",
+     "note": "À dire dès que le débit vous dépasse.",
+     "pron": "miédlienna, pajalsta",
+     "bg": "equipe",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/medlenno.mp3",
+     "duration": 1.332,
+     "lines": [
+      {
+       "text": "Медленно, пожалуйста.",
+       "tr": "Lentement, s’il vous plaît.",
+       "t": [
+        0.06,
+        1.14
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ochen-khorosho",
+     "theme": "converser",
+     "key": "Очень",
+     "keyMeaning": "très",
+     "note": "Очень renforce n’importe quel adjectif : очень приятно, очень дорого.",
+     "pron": "otchen kharacho",
+     "bg": "classe",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/ochen-khorosho.mp3",
+     "duration": 0.94,
+     "lines": [
+      {
+       "text": "Очень хорошо!",
+       "tr": "Très bien !",
+       "t": [
+        0.06,
+        0.79
+       ]
+      }
+     ]
+    },
+    {
+     "id": "skolko-eto-stoit",
+     "theme": "acheter",
+     "key": "Сколько",
+     "keyMeaning": "combien",
+     "note": "Formule minimale, toujours comprise : Сколько?",
+     "pron": "skolka èta stoït",
+     "bg": "marche",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/skolko-eto-stoit.mp3",
+     "duration": 1.149,
+     "lines": [
+      {
+       "text": "Сколько это стоит?",
+       "tr": "Combien ça coûte ?",
+       "t": [
+        0,
+        1.02
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dorogo",
+     "theme": "acheter",
+     "key": "Дорого",
+     "keyMeaning": "cher",
+     "note": "Le contraire : Дёшево, bon marché.",
+     "pron": "doraga",
+     "bg": "calcul",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/dorogo.mp3",
+     "duration": 0.679,
+     "lines": [
+      {
+       "text": "Дорого.",
+       "tr": "C’est cher.",
+       "t": [
+        0,
+        0.47
+       ]
+      }
+     ]
+    },
+    {
+     "id": "da-pozhaluysta",
+     "theme": "politesse",
+     "key": "Да",
+     "keyMeaning": "oui",
+     "note": "Pour accepter ce qu’on vous propose, au café comme au magasin.",
+     "pron": "da, pajalsta",
+     "bg": "marche",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/da-pozhaluysta.mp3",
+     "duration": 1.045,
+     "lines": [
+      {
+       "text": "Да, пожалуйста.",
+       "tr": "Oui, s’il vous plaît.",
+       "t": [
+        0.06,
+        0.85
+       ]
+      }
+     ]
+    },
+    {
+     "id": "net-spasibo",
+     "theme": "politesse",
+     "key": "Нет",
+     "keyMeaning": "non",
+     "note": "Le refus poli, toujours suivi de спасибо.",
+     "pron": "niét, spassiba",
+     "bg": "bibliotheque",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/net-spasibo.mp3",
+     "duration": 0.914,
+     "lines": [
+      {
+       "text": "Нет, спасибо.",
+       "tr": "Non, merci.",
+       "t": [
+        0.06,
+        0.71
+       ]
+      }
+     ]
+    },
+    {
+     "id": "skolko-vremeni",
+     "theme": "heure",
+     "key": "сколько времени",
+     "keyMeaning": "mot à mot : combien de temps",
+     "note": "La version polie, à un inconnu. Variante courante : Который час?",
+     "pron": "izvinitié, skolka vrémièni",
+     "bg": "metro",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/skolko-vremeni.mp3",
+     "duration": 1.593,
+     "lines": [
+      {
+       "text": "Извините, сколько времени?",
+       "tr": "Excusez-moi, quelle heure est-il ?",
+       "t": [
+        0.06,
+        1.39
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seychas-dva-chasa",
+     "theme": "heure",
+     "key": "Сейчас",
+     "keyMeaning": "maintenant",
+     "note": "1 → час, 2 à 4 → часа, 5 et plus → часов.",
+     "pron": "siétchas dva tchassa",
+     "bg": "agenda",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/seychas-dva-chasa.mp3",
+     "duration": 1.254,
+     "lines": [
+      {
+       "text": "Сейчас два часа.",
+       "tr": "Il est deux heures.",
+       "t": [
+        0.06,
+        1.05
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dialogue-rue",
+     "theme": "dialogue",
+     "key": "Сколько",
+     "keyMeaning": "combien",
+     "note": "Deux questions de la rue, l’heure et le prix, et leurs réponses les plus courtes.",
+     "pron": null,
+     "bg": "saint-basile",
+     "lesson": "chiffres-et-heure",
+     "audio": "media/russe-a1/dialogue-rue.mp3",
+     "duration": 6.034,
+     "lines": [
+      {
+       "text": "Извините, сколько времени?",
+       "tr": "Excusez-moi, quelle heure est-il ?",
+       "t": [
+        0,
+        1.33
+       ]
+      },
+      {
+       "text": "Сейчас три часа.",
+       "tr": "Il est trois heures.",
+       "t": [
+        1.6,
+        2.51
+       ]
+      },
+      {
+       "text": "Спасибо!",
+       "tr": "Merci !",
+       "t": [
+        2.66,
+        3.22
+       ]
+      },
+      {
+       "text": "Сколько это стоит?",
+       "tr": "Combien ça coûte ?",
+       "t": [
+        3.47,
+        4.4
+       ]
+      },
+      {
+       "text": "Двадцать.",
+       "tr": "Vingt.",
+       "t": [
+        4.61,
+        5.01
+       ]
+      },
+      {
+       "text": "Спасибо!",
+       "tr": "Merci !",
+       "t": [
+        5.28,
+        5.83
+       ]
+      }
+     ]
+    },
+    {
+     "id": "poka",
+     "theme": "saluer",
+     "key": "Пока",
+     "keyMeaning": "salut, en partant",
+     "note": "Familier : entre amis seulement, comme Привет à l’arrivée.",
+     "pron": "paka",
+     "bg": "etudiantes",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/poka.mp3",
+     "duration": 0.549,
+     "lines": [
+      {
+       "text": "Пока.",
+       "tr": "À plus !",
+       "t": [
+        0.06,
+        0.35
+       ]
+      }
+     ]
+    },
+    {
+     "id": "do-zavtra",
+     "theme": "saluer",
+     "key": "завтра",
+     "keyMeaning": "demain",
+     "note": "До + moment : la façon la plus simple de dire quand on se revoit.",
+     "pron": "da zavtra",
+     "bg": "neva",
+     "lesson": "salutations",
+     "audio": "media/russe-a1/do-zavtra.mp3",
+     "duration": 0.758,
+     "lines": [
+      {
+       "text": "До завтра.",
+       "tr": "À demain.",
+       "t": [
+        0.06,
+        0.56
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "francais-a1",
+   "target": "fr",
+   "ui": "en",
+   "level": "A1",
+   "title": "Français A1 — débutant complet",
+   "shorts": [
+    {
+     "id": "bonjour",
+     "theme": "saluer",
+     "key": "Bonjour",
+     "keyMeaning": "literally: good day",
+     "note": "Said to everyone: shopkeeper, teacher, neighbour. The final “r” is barely heard.",
+     "pron": null,
+     "bg": "sorbonne",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/bonjour.mp3",
+     "duration": 0.784,
+     "lines": [
+      {
+       "text": "Bonjour !",
+       "tr": "Hello!",
+       "t": [
+        0,
+        0.59
+       ]
+      }
+     ]
+    },
+    {
+     "id": "salut",
+     "theme": "saluer",
+     "key": "Salut",
+     "keyMeaning": "hi, and also “bye” when leaving",
+     "note": "Only for friends and people your age. The final “t” is silent.",
+     "pron": null,
+     "bg": "sourire",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/salut.mp3",
+     "duration": 0.653,
+     "lines": [
+      {
+       "text": "Salut !",
+       "tr": "Hi!",
+       "t": [
+        0.06,
+        0.45
+       ]
+      }
+     ]
+    },
+    {
+     "id": "comment-allez-vous",
+     "theme": "converser",
+     "key": "allez-vous",
+     "keyMeaning": "literally: are you going",
+     "note": "The polite form, with vous. Among friends: Ça va ?",
+     "pron": null,
+     "bg": "poignee",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/comment-allez-vous.mp3",
+     "duration": 0.967,
+     "lines": [
+      {
+       "text": "Comment allez-vous ?",
+       "tr": "How are you?",
+       "t": [
+        0,
+        0.78
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ca-va-bien",
+     "theme": "converser",
+     "key": "Et vous",
+     "keyMeaning": "and you?",
+     "note": "Answer briefly and return the question: that is how a French dialogue moves.",
+     "pron": null,
+     "bg": "cafe",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/ca-va-bien.mp3",
+     "duration": 2.038,
+     "lines": [
+      {
+       "text": "Ça va bien, merci. Et vous ?",
+       "tr": "I’m fine, thanks. And you?",
+       "t": [
+        0.06,
+        1.84
+       ]
+      }
+     ]
+    },
+    {
+     "id": "je-m-appelle",
+     "theme": "se-presenter",
+     "key": "Je m’appelle",
+     "keyMeaning": "literally: I call myself",
+     "note": "One sentence is enough. The question: Comment vous appelez-vous ?",
+     "pron": null,
+     "bg": "equipe",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/je-m-appelle.mp3",
+     "duration": 1.202,
+     "lines": [
+      {
+       "text": "Je m’appelle Paul.",
+       "tr": "My name is Paul.",
+       "t": [
+        0.06,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "id": "enchante",
+     "theme": "se-presenter",
+     "key": "Enchanté",
+     "keyMeaning": "literally: enchanted",
+     "note": "A woman writes enchantée; it sounds exactly the same.",
+     "pron": null,
+     "bg": "poignee",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/enchante.mp3",
+     "duration": 0.862,
+     "lines": [
+      {
+       "text": "Enchanté !",
+       "tr": "Nice to meet you!",
+       "t": [
+        0.06,
+        0.65
+       ]
+      }
+     ]
+    },
+    {
+     "id": "merci-beaucoup",
+     "theme": "politesse",
+     "key": "beaucoup",
+     "keyMeaning": "a lot",
+     "note": "Plain merci always works. Beaucoup makes the thanks stronger.",
+     "pron": null,
+     "bg": "bibliotheque",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/merci-beaucoup.mp3",
+     "duration": 0.914,
+     "lines": [
+      {
+       "text": "Merci beaucoup !",
+       "tr": "Thank you very much!",
+       "t": [
+        0.06,
+        0.71
+       ]
+      }
+     ]
+    },
+    {
+     "id": "de-rien",
+     "theme": "politesse",
+     "key": "De rien",
+     "keyMeaning": "literally: of nothing",
+     "note": "The everyday answer to merci. More formal: je vous en prie.",
+     "pron": null,
+     "bg": "sourire",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/de-rien.mp3",
+     "duration": 0.653,
+     "lines": [
+      {
+       "text": "De rien.",
+       "tr": "You’re welcome.",
+       "t": [
+        0.06,
+        0.45
+       ]
+      }
+     ]
+    },
+    {
+     "id": "au-revoir",
+     "theme": "saluer",
+     "key": "bonne journée",
+     "keyMeaning": "have a good day",
+     "note": "In the evening, say: bonne soirée.",
+     "pron": null,
+     "bg": "envol",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/au-revoir.mp3",
+     "duration": 1.855,
+     "lines": [
+      {
+       "text": "Au revoir, bonne journée !",
+       "tr": "Goodbye, have a nice day!",
+       "t": [
+        0.06,
+        1.66
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dialogue-rencontre",
+     "theme": "dialogue",
+     "key": "Je m’appelle",
+     "keyMeaning": "my name is",
+     "note": "A first conversation, start to finish. Say both parts aloud.",
+     "pron": null,
+     "bg": "sorbonne",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/dialogue-rencontre.mp3",
+     "duration": 9.43,
+     "lines": [
+      {
+       "text": "Bonjour !",
+       "tr": "Hello!",
+       "t": [
+        0,
+        0.59
+       ]
+      },
+      {
+       "text": "Comment allez-vous ?",
+       "tr": "How are you?",
+       "t": [
+        1.13,
+        1.91
+       ]
+      },
+      {
+       "text": "Ça va bien, merci. Et vous ?",
+       "tr": "I’m fine, thanks. And you?",
+       "t": [
+        2.51,
+        4.29
+       ]
+      },
+      {
+       "text": "Je m’appelle Paul.",
+       "tr": "My name is Paul.",
+       "t": [
+        4.89,
+        5.83
+       ]
+      },
+      {
+       "text": "Enchanté !",
+       "tr": "Nice to meet you!",
+       "t": [
+        6.43,
+        7.02
+       ]
+      },
+      {
+       "text": "Au revoir, bonne journée !",
+       "tr": "Goodbye, have a nice day!",
+       "t": [
+        7.62,
+        9.22
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bonsoir",
+     "theme": "saluer",
+     "key": "Bonsoir",
+     "keyMeaning": "literally: good evening",
+     "note": "Replaces bonjour in the evening, both when arriving and when leaving.",
+     "pron": null,
+     "bg": "couchant",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/bonsoir.mp3",
+     "duration": 0.888,
+     "lines": [
+      {
+       "text": "Bonsoir !",
+       "tr": "Good evening!",
+       "t": [
+        0.06,
+        0.69
+       ]
+      }
+     ]
+    },
+    {
+     "id": "je-viens-de",
+     "theme": "se-presenter",
+     "key": "Je viens de",
+     "keyMeaning": "I come from…",
+     "note": "Je viens de + city. Before a vowel: d’Odessa.",
+     "pron": null,
+     "bg": "envol",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/je-viens-de.mp3",
+     "duration": 1.254,
+     "lines": [
+      {
+       "text": "Je viens de Moscou.",
+       "tr": "I come from Moscow.",
+       "t": [
+        0,
+        1.06
+       ]
+      }
+     ]
+    },
+    {
+     "id": "je-suis-etudiant",
+     "theme": "se-presenter",
+     "key": "Je suis",
+     "keyMeaning": "I am — the verb is required",
+     "note": "Russian drops the verb, French needs it. A woman says: étudiante.",
+     "pron": null,
+     "bg": "classe",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/je-suis-etudiant.mp3",
+     "duration": 1.228,
+     "lines": [
+      {
+       "text": "Je suis étudiant.",
+       "tr": "I am a student.",
+       "t": [
+        0.06,
+        1.02
+       ]
+      }
+     ]
+    },
+    {
+     "id": "excusez-moi",
+     "theme": "politesse",
+     "key": "Excusez-moi",
+     "keyMeaning": "excuse me",
+     "note": "To approach a stranger in the street or the metro.",
+     "pron": null,
+     "bg": "sorbonne",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/excusez-moi.mp3",
+     "duration": 0.993,
+     "lines": [
+      {
+       "text": "Excusez-moi.",
+       "tr": "Excuse me.",
+       "t": [
+        0,
+        0.79
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s-il-vous-plait",
+     "theme": "politesse",
+     "key": "S’il vous plaît",
+     "keyMeaning": "literally: if it pleases you",
+     "note": "Only for asking. To answer “thank you”, say: de rien.",
+     "pron": null,
+     "bg": "bibliotheque",
+     "lesson": "saluer-se-presenter",
+     "audio": "media/francais-a1/s-il-vous-plait.mp3",
+     "duration": 0.914,
+     "lines": [
+      {
+       "text": "S’il vous plaît.",
+       "tr": "Please.",
+       "t": [
+        0.06,
+        0.71
+       ]
+      }
+     ]
+    },
+    {
+     "id": "je-ne-comprends-pas",
+     "theme": "comprendre",
+     "key": "ne comprends pas",
+     "keyMeaning": "negation: ne + verb + pas",
+     "note": "The negation wraps the verb on both sides: ne … pas.",
+     "pron": null,
+     "bg": "classe",
+     "lesson": null,
+     "audio": "media/francais-a1/je-ne-comprends-pas.mp3",
+     "duration": 1.149,
+     "lines": [
+      {
+       "text": "Je ne comprends pas.",
+       "tr": "I don’t understand.",
+       "t": [
+        0.06,
+        0.95
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pouvez-vous-repeter",
+     "theme": "comprendre",
+     "key": "Pouvez-vous",
+     "keyMeaning": "can you…",
+     "note": "Pouvez-vous + infinitive: a polite request for every occasion.",
+     "pron": null,
+     "bg": "equipe",
+     "lesson": null,
+     "audio": "media/francais-a1/pouvez-vous-repeter.mp3",
+     "duration": 1.802,
+     "lines": [
+      {
+       "text": "Pouvez-vous répéter, s’il vous plaît ?",
+       "tr": "Could you repeat, please?",
+       "t": [
+        0.06,
+        1.61
+       ]
+      }
+     ]
+    },
+    {
+     "id": "je-voudrais-un-cafe",
+     "theme": "cafe",
+     "key": "Je voudrais",
+     "keyMeaning": "I would like",
+     "note": "More polite than je veux. Works for any order.",
+     "pron": null,
+     "bg": "cafe",
+     "lesson": null,
+     "audio": "media/francais-a1/je-voudrais-un-cafe.mp3",
+     "duration": 1.959,
+     "lines": [
+      {
+       "text": "Je voudrais un café, s’il vous plaît.",
+       "tr": "I would like a coffee, please.",
+       "t": [
+        0,
+        1.76
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c-est-combien",
+     "theme": "cafe",
+     "key": "combien",
+     "keyMeaning": "how much",
+     "note": "The short everyday way to ask a price, at the market or the café.",
+     "pron": null,
+     "bg": "marche",
+     "lesson": null,
+     "audio": "media/francais-a1/c-est-combien.mp3",
+     "duration": 0.993,
+     "lines": [
+      {
+       "text": "C’est combien ?",
+       "tr": "How much is it?",
+       "t": [
+        0.06,
+        0.8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "l-addition",
+     "theme": "cafe",
+     "key": "L’addition",
+     "keyMeaning": "the bill",
+     "note": "In France the bill usually comes only once you ask for it.",
+     "pron": null,
+     "bg": "calcul",
+     "lesson": null,
+     "audio": "media/francais-a1/l-addition.mp3",
+     "duration": 1.541,
+     "lines": [
+      {
+       "text": "L’addition, s’il vous plaît.",
+       "tr": "The bill, please.",
+       "t": [
+        0.06,
+        1.33
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dialogue-cafe",
+     "theme": "dialogue",
+     "key": "Je voudrais",
+     "keyMeaning": "I would like",
+     "note": "Everything you need to say at a café, from the greeting to the bill.",
+     "pron": null,
+     "bg": "cafe",
+     "lesson": null,
+     "audio": "media/francais-a1/dialogue-cafe.mp3",
+     "duration": 7.654,
+     "lines": [
+      {
+       "text": "Bonsoir !",
+       "tr": "Good evening!",
+       "t": [
+        0.06,
+        0.69
+       ]
+      },
+      {
+       "text": "Je voudrais un café, s’il vous plaît.",
+       "tr": "I would like a coffee, please.",
+       "t": [
+        1.23,
+        2.99
+       ]
+      },
+      {
+       "text": "C’est combien ?",
+       "tr": "How much is it?",
+       "t": [
+        3.59,
+        4.33
+       ]
+      },
+      {
+       "text": "Merci beaucoup !",
+       "tr": "Thank you very much!",
+       "t": [
+        4.93,
+        5.58
+       ]
+      },
+      {
+       "text": "L’addition, s’il vous plaît.",
+       "tr": "The bill, please.",
+       "t": [
+        6.18,
+        7.45
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bgs": {
+  "saint-basile": {
+   "src": "media/fonds/saint-basile.webp",
+   "color": "#362c23",
+   "credit": null
+  },
+  "sourire": {
+   "src": "media/fonds/sourire.webp",
+   "color": "#26231d",
+   "credit": null
+  },
+  "etudiantes": {
+   "src": "media/fonds/etudiantes.webp",
+   "color": "#464346",
+   "credit": null
+  },
+  "cafe": {
+   "src": "media/fonds/cafe.webp",
+   "color": "#423931",
+   "credit": null
+  },
+  "poignee": {
+   "src": "media/fonds/poignee.webp",
+   "color": "#332d27",
+   "credit": null
+  },
+  "bibliotheque": {
+   "src": "media/fonds/bibliotheque.webp",
+   "color": "#403430",
+   "credit": null
+  },
+  "couchant": {
+   "src": "media/fonds/couchant.webp",
+   "color": "#3a312a",
+   "credit": null
+  },
+  "kremlin": {
+   "src": "media/fonds/kremlin.webp",
+   "color": "#47423f",
+   "credit": null
+  },
+  "envol": {
+   "src": "media/fonds/envol.webp",
+   "color": "#545352",
+   "credit": null
+  },
+  "neva": {
+   "src": "media/fonds/neva.webp",
+   "color": "#2e2b28",
+   "credit": null
+  },
+  "equipe": {
+   "src": "media/fonds/equipe.webp",
+   "color": "#262420",
+   "credit": null
+  },
+  "metro": {
+   "src": "media/fonds/metro.webp",
+   "color": "#372d21",
+   "credit": "Photo : A.Savin — CC BY-SA 3.0, Wikimedia Commons"
+  },
+  "classe": {
+   "src": "media/fonds/classe.webp",
+   "color": "#383633",
+   "credit": null
+  },
+  "marche": {
+   "src": "media/fonds/marche.webp",
+   "color": "#272212",
+   "credit": null
+  },
+  "calcul": {
+   "src": "media/fonds/calcul.webp",
+   "color": "#444340",
+   "credit": null
+  },
+  "agenda": {
+   "src": "media/fonds/agenda.webp",
+   "color": "#585857",
+   "credit": null
+  },
+  "sorbonne": {
+   "src": "media/fonds/sorbonne.webp",
+   "color": "#45423d",
+   "credit": "Photo : Pline — CC BY-SA 3.0, Wikimedia Commons"
+  }
+ }
+}

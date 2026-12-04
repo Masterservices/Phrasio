@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phrasio Scènes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE  : app de langue vivante, directe, chaleureuse ; la scène parle, l'interface se tait.
+IDEA   : un short qui répond — la photo devient une scène WebGL qui respire avec la voix.
+PICTURE: la scène plein cadre (parallaxe, lumière de voix, fondu en bruit) sous le texte karaoké.
+COLOUR : violet Phrasio #6c4bff dominant, nuit #120d24 en support, jaune #ffd84a pour l'expression clé.
+TYPE   : Plus Jakarta Sans 800 pour les répliques, 600/400 pour l'interface.
+LAYOUT : téléphone au centre ; à partir de 980px, le concept en colonne à gauche.
+*/
+:root{color-scheme:light dark;--v:#6c4bff;--y:#ffd84a;--ok:#22c55e;--ko:#ef4444;
+--bg:light-dark(#f3f0ff,#0d0a1a);--ink:light-dark(#18122e,#efeaff);--mut:light-dark(#5d5679,#a59dc4);--line:light-dark(#e4defa,#2c2550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.page{height:100%;display:grid;place-items:center}
+.about{display:none}
+@media(min-width:980px){
+ .page{grid-template-columns:minmax(0,440px) 400px;gap:clamp(32px,5vw,80px);justify-content:center;padding:24px}
+ .about{display:block}
+ .app{width:400px;height:min(860px,calc(100vh - 48px));border-radius:40px;box-shadow:0 40px 90px rgba(60,30,160,.35),0 0 0 10px #120d24}
+}
+.about h1{font-size:48px;line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+.about .sub{font-size:19px;color:var(--mut);margin:0 0 24px;text-wrap:balance}
+.about ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.about li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.about li b{display:block}.about li span{color:var(--mut);font-size:15px}
+.about .n{width:40px;height:40px;border-radius:12px;background:var(--v);color:#fff;display:grid;place-items:center;font-weight:800}
+.about .src{margin-top:22px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+.app{position:fixed;inset:0;overflow:hidden;background:#120d24;color:#fff;isolation:isolate}
+@media(min-width:980px){.app{position:relative;inset:auto}}
+#gl,.fallback{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.fallback{background:center/cover no-repeat;display:none}
+.view{position:absolute;inset:0;z-index:1;display:none}.view.on{display:block}
+#feed{overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.slide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:64px 74px 92px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+.top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px}
+.steps{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.steps li{font-size:0;width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);transition:background .3s}
+.steps li.ok{background:var(--y)}
+.lines{font-weight:800;font-size:clamp(26px,7.4vw,34px);line-height:1.14;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.lines.many{font-size:19px;line-height:1.32;font-weight:700}
+.ln{opacity:.55;transition:opacity .25s}.ln.cur,.lines:not(.many) .ln{opacity:1}
+.w{transition:color .12s}
+.w.k{background:linear-gradient(transparent 58%,rgba(108,75,255,.9) 58%);border-radius:3px}
+.w.on{color:var(--y)}
+.pron{font-size:14px;opacity:.85;margin-top:4px}
+.tr{margin-top:10px;align-self:flex-start;background:#fff;color:#18122e;font-weight:600;border-radius:14px;padding:5px 12px;font-size:16px;opacity:0;transform:translateY(6px);transition:.35s}
+.tr.show{opacity:1;transform:none}
+.act{margin-top:14px;min-height:56px}
+.cta{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border-radius:18px;padding:10px 14px;background:rgba(18,13,36,.66);backdrop-filter:blur(12px);text-align:left;font-weight:600;border:1px solid rgba(255,255,255,.14)}
+.cta small{display:block;font-weight:400;opacity:.85;font-size:13px}
+.cta .ic{flex:none;width:34px;height:34px;border-radius:11px;background:var(--y);color:#18122e;display:grid;place-items:center}
+.opts{display:grid;gap:8px}
+.opts p{margin:0 0 2px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.opt{min-height:46px;border-radius:14px;padding:10px 14px;text-align:left;background:rgba(255,255,255,.93);color:#18122e;font-weight:600}
+.opt.ok{background:var(--ok);color:#fff}.opt.ko{background:var(--ko);color:#fff;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.rail{position:absolute;right:10px;bottom:104px;display:grid;gap:14px;justify-items:center}
+.rb{width:52px;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.rb i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(18,13,36,.5);backdrop-filter:blur(8px)}
+.rb[aria-pressed=true] i{background:var(--v)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.credit{position:absolute;left:18px;bottom:74px;font-size:10px;opacity:.6}
+.tabs{position:absolute;z-index:3;left:0;right:0;bottom:0;height:68px;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(transparent,rgba(13,10,26,.94) 40%);padding-bottom:6px}
+.tab{display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;font-weight:600;opacity:.7;position:relative}
+.tab[aria-selected=true]{opacity:1;color:var(--y)}
+.badge{position:absolute;top:8px;left:calc(50% + 6px);background:var(--ko);color:#fff;border-radius:999px;font-size:10px;padding:0 5px;min-width:16px}
+.xp{position:absolute;z-index:4;top:14px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;background:var(--y);color:#18122e;border-radius:999px;padding:3px 10px;opacity:0;transition:.3s;pointer-events:none}
+.xp.show{opacity:1;transform:translate(-50%,8px)}
+.panel{position:absolute;inset:0;overflow-y:auto;padding:22px 18px 90px;background:linear-gradient(rgba(13,10,26,.5),rgba(13,10,26,.93) 40%)}
+.panel h2{font-size:28px;line-height:1.1;margin:4px 0 4px}
+.panel h3{font-size:17px;margin:20px 0 8px}
+.panel .lead{color:#cfc6f2;margin:0 0 14px;font-size:15px}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:8px;text-align:left;width:100%}
+.thumb{width:64px;height:84px;border-radius:12px;background:#333 center/cover}
+.item b{display:block;font-size:16px}.item span{font-size:13px;color:#cfc6f2}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.12);white-space:nowrap}
+.pill.due{background:var(--y);color:#18122e}
+.big{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:52px;border-radius:999px;background:var(--v);color:#fff;font-weight:700;margin:14px 0}
+.big:disabled{opacity:.45;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:rgba(255,255,255,.08);border-radius:18px;padding:12px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13px;color:#cfc6f2}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}.bar i{display:block;height:100%;background:var(--y)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:48px;border-radius:14px;background:rgba(255,255,255,.1);font-weight:600;font-size:14px;padding:6px 10px}
+.seg button[aria-pressed=true]{background:#fff;color:#18122e}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tl li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;font-size:14px}
+.tl li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tl li span{color:#cfc6f2;display:block;font-size:13px}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:64px 18px 88px}
+.back{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:rgba(18,13,36,.55);display:grid;place-items:center;z-index:2}
+.count{position:absolute;top:22px;left:0;right:0;text-align:center;font-weight:700}
+.fc{background:rgba(18,13,36,.68);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:18px;text-align:center}
+.fc .t{font-size:30px;font-weight:800;line-height:1.15}
+.fc .m{color:var(--y);font-weight:700;margin-top:6px;min-height:24px}
+.fc .lnk{margin-top:8px;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.grade button{min-height:52px;border-radius:16px;background:#fff;color:#18122e;font-weight:700;font-size:14px}
+.chat{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:48%;padding-bottom:8px}
+.bub{max-width:85%;border-radius:18px;padding:8px 12px;background:rgba(255,255,255,.93);color:#18122e;font-weight:700;align-self:flex-start;animation:pop .25s}
+.bub small{display:block;font-weight:500;color:#5d5679}
+.bub.me{align-self:flex-end;background:var(--v);color:#fff}.bub.me small{color:#e3dcff}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.start{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 40px;background:linear-gradient(rgba(18,13,36,.05),rgba(18,13,36,.95) 60%)}
+.logo{display:flex;align-items:center;gap:10px;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.logo i{width:48px;height:48px;border-radius:16px;background:var(--v);display:grid;place-items:center}
+.logo svg{fill:#fff;stroke:none}
+.start p{font-size:20px;line-height:1.3;margin:10px 0 18px;color:#e3dcff}
+.start .seg button{min-height:66px;text-align:left}
+.start .seg small{display:block;font-weight:400;font-size:12px;opacity:.8}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+ <section class="about" aria-label="Le concept">
+  <h1>Phrasio Scènes</h1>
+  <p class="sub">Le short qui vous répond. Chaque phrase vit dans une scène, et la scène attend votre réponse.</p>
+  <ol>
+   <li><span class="n">1</span><div><b>Regarde</b><span>La photo devient une scène WebGL : profondeur, parallaxe, lumière qui suit la voix. Le texte s'allume mot à mot sur l'audio réel.</span></div></li>
+   <li><span class="n">2</span><div><b>Comprends</b><span>Traduction, expression clé, prononciation, note d'usage. Une phrase, une idée.</span></div></li>
+   <li><span class="n">3</span><div><b>Réutilise</b><span>Un choix à chaque short. Juste : la scène s'éclaire. Faux : elle se trouble. Les dialogues deviennent des scènes à compléter.</span></div></li>
+   <li><span class="n">4</span><div><b>Parle</b><span>Écoute lente, puis vous redites. La carte entre dans le calendrier : 15 min, 1 jour, 3 jours, 1 semaine, 1 mois.</span></div></li>
+  </ol>
+  <p class="src">Contenu réel : 50 extraits audio horodatés et 17 photos de la base Russtudy (Russe A1 et Français A1). Progression enregistrée sur cet appareil.</p>
+ </section>
+
+ <main class="app" id="app">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="fallback" id="fb"></div>
+  <div class="view on" id="feed" aria-label="Fil de shorts"></div>
+  <div class="view" id="stories"></div>
+  <div class="view" id="review"></div>
+  <div class="view" id="profile"></div>
+  <div class="view" id="play"></div>
+  <div class="xp" id="xp" aria-live="polite"></div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+   <button class="tab" role="tab" data-tab="feed" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Fil</button>
+   <button class="tab" role="tab" data-tab="stories" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Scènes</button>
+   <button class="tab" role="tab" data-tab="review" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Réviser<span class="badge" id="due" hidden></span></button>
+   <button class="tab" role="tab" data-tab="profile" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</button>
+  </nav>
+  <div class="start" id="start">
+   <div class="logo"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>Phrasio</div>
+   <p>Regarde. Comprends.<br>Réutilise. Parle.</p>
+   <div class="seg" id="pick">
+    <button data-deck="0">J'apprends le russe<small>Russe A1 · interface FR</small></button>
+    <button data-deck="1">I'm learning French<small>Français A1 · traductions EN</small></button>
+   </div>
+  </div>
+ </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
