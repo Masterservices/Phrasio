@@ -18,6 +18,7 @@ const I = {
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
   bulb: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>',
   back: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+  cube: '<svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
 };
 
@@ -277,6 +278,7 @@ function buildFeed() {
    <button class="rb" data-a="replay"><i>${I.replay}</i>Rejouer</button>
    <button class="rb" data-a="slow"><i>${I.slow}</i>Lent</button>
    <button class="rb" data-a="save" aria-pressed="${!!P.cards[s.id]}"><i>${I.save}</i>Carnet</button>
+   ${lessonOf(s) ? `<button class="rb" data-a="lesson"><i>${I.cube}</i>Leçon</button>` : ''}
   </div>
   ${b.credit ? `<div class="credit">${esc(b.credit)}</div>` : ''}
  </section>`;
@@ -350,6 +352,7 @@ feed.addEventListener('click', async (e) => {
     else if (a === 'gsave') { gIds(s).forEach(saveCard); Scene.mood(1); paint(i); }
     return;
   }
+  if (a === 'lesson') return openLesson(lessonOf(s).id);
   if (a === 'listen' || a === 'replay') listen(i);
   else if (a === 'slow') listen(i, .7);
   else if (a === 'save') { if (P.cards[s.id]) delete P.cards[s.id]; else saveCard(s.id); persist(); updateDue(); paint(i); }
@@ -375,12 +378,16 @@ function stories() {
   return out;
 }
 function renderStories() {
-  $('#stories').innerHTML = `<div class="panel"><h2>Scènes à compléter</h2><p class="lead">La scène s'arrête avant chaque réplique. Tu choisis la suite, puis tu l'entends.</p><div class="list">${stories().map((st) => {
+  const ls = (DATA.lessons || []).filter((l) => l.deck === deck.id);
+  $('#stories').innerHTML = `<div class="panel">${ls.length ? `<h2>Leçons animées</h2><p class="lead">Un seul objet 3D, transformé chapitre après chapitre. Avec la voix et les sous-titres.</p><div class="list">${ls.map((l) => {
+    const n = deck.shorts.filter((s) => s.lesson === l.slug).length;
+    return `<button class="item" data-lesson="${esc(l.id)}"><span class="thumb" style="background-image:url('${esc(l.thumb || '')}')"></span><span><b>${esc(l.title)}</b><span>${l.chapters} chapitres · ${l.minutes} min · scène ${esc(l.scene)}${n ? ` · ${n} shorts liés` : ''}</span></span><span class="pill${P.done['lesson:' + l.id] ? ' due' : ''}">${P.done['lesson:' + l.id] ? 'Vue' : 'Ouvrir'}</span></button>`;
+  }).join('')}</div><h2 style="margin-top:26px">Scènes à compléter</h2>` : '<h2>Scènes à compléter</h2>'}<p class="lead">La scène s'arrête avant chaque réplique. Tu choisis la suite, puis tu l'entends.</p><div class="list">${stories().map((st) => {
     const best = P.done['story:' + st.id], turns = st.steps.filter((_, j) => j > 0 && (!st.alt || j % 2 === 1)).length;
     return `<button class="item" data-story="${esc(st.id)}"><span class="thumb" style="background-image:url('${DATA.bgs[st.steps[0].s.bg].src}')"></span><span><b>${esc(st.title)}</b><span>${st.steps.length} répliques · ${st.alt ? 'dialogue' : 'un lieu par réplique'}</span></span><span class="pill${best != null ? ' due' : ''}">${best != null ? best + '/' + turns : 'Jouer'}</span></button>`;
   }).join('')}</div></div>`;
 }
-$('#stories').addEventListener('click', (e) => { const b = e.target.closest('[data-story]'); if (b) playStory(stories().find((s) => s.id === b.dataset.story)); });
+$('#stories').addEventListener('click', (e) => { const l = e.target.closest('[data-lesson]'); if (l) return openLesson(l.dataset.lesson); const b = e.target.closest('[data-story]'); if (b) playStory(stories().find((s) => s.id === b.dataset.story)); });
 function playStory(st) {
   stopAudio(); show('play');
   const v = $('#play');
@@ -480,7 +487,24 @@ function renderProfile() {
 
 /* ---------- navigation ---------- */
 function show(id) { document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === id)); }
+/* ---------- leçons animées (moteur Three.js Russtudy, dans un cadre) ---------- */
+function lessonOf(s) { return s.lesson && (DATA.lessons || []).find((l) => l.id === deck.id + '/' + s.lesson); }
+function openLesson(id) {
+  stopAudio(); stopVideo();
+  const box = $('#lesson');
+  box.querySelector('iframe').src = 'cours/lecon.html?lecon=' + encodeURIComponent(id);
+  box.hidden = false; $('#lessonClose').focus();
+  if (!P.done['lesson:' + id]) { P.done['lesson:' + id] = 1; award(10); }
+}
+function closeLesson() {
+  const box = $('#lesson'); if (box.hidden) return;
+  box.querySelector('iframe').src = 'about:blank'; box.hidden = true;
+  if ($('#stories').classList.contains('on')) renderStories();
+}
+$('#lessonClose').addEventListener('click', closeLesson);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLesson(); });
 function tab(t) {
+  closeLesson();
   stopAudio(); stopVideo();
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
   show(t);
@@ -501,6 +525,7 @@ fetch('data.json').then((r) => r.json()).then(async (d) => {
   DATA = d;
   try {
     DATA.gamma = await fetch('media/gamma/manifest.json').then((r) => (r.ok ? r.json() : []));
+    DATA.lessons = await fetch('cours/lecons.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
     for (const g of DATA.gamma) DATA.bgs['gamma:' + g.video] = { video: g.video, color: '#120d24' };
   } catch (e) { DATA.gamma = []; }
   const last = store.last ?? 0;

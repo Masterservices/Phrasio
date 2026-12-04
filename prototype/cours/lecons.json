@@ -1,0 +1,62 @@
+[
+ {
+  "id": "francais-a1/articles-et-genre",
+  "deck": "francais-a1",
+  "slug": "articles-et-genre",
+  "title": "Артикли и род: le, la, les, un, une, des",
+  "scene": "grille",
+  "minutes": 12,
+  "chapters": 14,
+  "thumb": "cours/audio/francais-a1/articles-et-genre/slide-01.webp"
+ },
+ {
+  "id": "francais-a1/saluer-se-presenter",
+  "deck": "francais-a1",
+  "slug": "saluer-se-presenter",
+  "title": "Приветствие и знакомство: первые живые фразы",
+  "scene": "carte",
+  "minutes": 12,
+  "chapters": 14,
+  "thumb": "cours/audio/francais-a1/saluer-se-presenter/slide-01.webp"
+ },
+ {
+  "id": "francais-a1/sons-du-francais",
+  "deck": "francais-a1",
+  "slug": "sons-du-francais",
+  "title": "Звуки французского: фонетика и произношение",
+  "scene": "bouche",
+  "minutes": 18,
+  "chapters": 15,
+  "thumb": "cours/audio/francais-a1/sons-du-francais/slide-01.webp"
+ },
+ {
+  "id": "russe-a1/alphabet-cyrillique",
+  "deck": "russe-a1",
+  "slug": "alphabet-cyrillique",
+  "title": "L'alphabet cyrillique : lire le russe dès la première leçon",
+  "scene": "alphabet",
+  "minutes": 14,
+  "chapters": 13,
+  "thumb": "cours/audio/russe-a1/alphabet-cyrillique/slide-01.webp"
+ },
+ {
+  "id": "russe-a1/chiffres-et-heure",
+  "deck": "russe-a1",
+  "slug": "chiffres-et-heure",
+  "title": "Chiffres et heure : compter, demander un prix, dire l'heure",
+  "scene": "cadran",
+  "minutes": 14,
+  "chapters": 13,
+  "thumb": "cours/audio/russe-a1/chiffres-et-heure/slide-01.webp"
+ },
+ {
+  "id": "russe-a1/salutations",
+  "deck": "russe-a1",
+  "slug": "salutations",
+  "title": "Salutations : dire bonjour et se présenter en russe",
+  "scene": "carte",
+  "minutes": 13,
+  "chapters": 13,
+  "thumb": "cours/audio/russe-a1/salutations/slide-01.webp"
+ }
+]

@@ -118,6 +118,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .bub small{display:block;font-weight:500;color:#5d5679}
 .bub.me{align-self:flex-end;background:var(--v);color:#fff}.bub.me small{color:#e3dcff}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
+.lesson{position:absolute;inset:0;z-index:6;background:#07060c}
+.lesson[hidden]{display:none}
+.lesson iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lesson .back{top:52px;left:auto;right:12px;z-index:2;background:rgba(18,13,36,.8)}
 .start{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 40px;background:linear-gradient(rgba(18,13,36,.05),rgba(18,13,36,.95) 60%)}
 .logo{display:flex;align-items:center;gap:10px;font-size:34px;font-weight:800;letter-spacing:-.02em}
 .logo i{width:48px;height:48px;border-radius:16px;background:var(--v);display:grid;place-items:center}
@@ -137,6 +141,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
    <li><span class="n">1</span><div><b>Regarde</b><span>La photo devient une scène WebGL : profondeur, parallaxe, lumière qui suit la voix. Le texte s'allume mot à mot sur l'audio réel.</span></div></li>
    <li><span class="n">2</span><div><b>Comprends</b><span>Traduction, expression clé, prononciation, note d'usage. Une phrase, une idée.</span></div></li>
    <li><span class="n">3</span><div><b>Réutilise</b><span>Un choix à chaque short. Juste : la scène s'éclaire. Faux : elle se trouble. Les dialogues deviennent des scènes à compléter.</span></div></li>
+   <li><span class="n">0</span><div><b>Leçon animée</b><span>Avant les shorts : une leçon où un seul objet 3D se transforme à chaque chapitre (bouche, alphabet, carte, cadran, grille), avec la voix et les sous-titres mot à mot.</span></div></li>
    <li><span class="n">4</span><div><b>Parle</b><span>Écoute lente, puis vous redites. La carte entre dans le calendrier : 15 min, 1 jour, 3 jours, 1 semaine, 1 mois.</span></div></li>
   </ol>
   <p class="src">Contenu réel : 50 extraits audio horodatés et 17 photos de la base Russtudy (Russe A1 et Français A1). Progression enregistrée sur cet appareil.</p>
@@ -150,6 +155,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <div class="view" id="review"></div>
   <div class="view" id="profile"></div>
   <div class="view" id="play"></div>
+  <div class="lesson" id="lesson" hidden><iframe title="Leçon animée" allow="autoplay; fullscreen"></iframe><button class="back" id="lessonClose" aria-label="Fermer la leçon"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="xp" id="xp" aria-live="polite"></div>
   <nav class="tabs" role="tablist" aria-label="Sections">
    <button class="tab" role="tab" data-tab="feed" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Fil</button>

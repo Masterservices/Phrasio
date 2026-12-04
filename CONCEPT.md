@@ -22,11 +22,19 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 |---|---|---|---|
 | Shorts Russtudy | dépôt `Russtudy`, `public/elearning/shorts` | 50 MP3 (voix du cours), horodatage par réplique, 17 photos 576 × 1024 | Voix modèle, propre et lente. Utilisé dans le prototype. |
 | File « gamma » | laptop `oussama-s550cb` | Par mot fréquent : 8 extraits YouTube validés par un juge IA, short de 33 à 40 s (140 prêts, 71 fr, 69 ru) | Voix réelles, accents variés. Étape « Entends-le partout ». |
-| Cours animé Russtudy | dépôt `Russtudy`, `public/cours-anime` | Moteur Three.js, scènes `alphabet`, `bouche`, `cadran`, `carte`, `grille`, 6 leçons | Leçon animée liée à chaque short (champ `lesson`). |
+| Cours animé Russtudy | dépôt `Russtudy`, `public/cours-anime` + narration dans `supabase/seed/lessons` | Moteur Three.js, scènes `alphabet`, `bouche`, `cadran`, `carte`, `grille`, 6 leçons, 82 chapitres narrés | Intégré : `prototype/cours/`. Bouton « Leçon » sur 44 shorts, liste dans l'onglet Scènes. |
 | Exemples gamma locaux | `prototype/media/gamma/` | 3 shorts « un mot, plusieurs phrases » (спасибо, пожалуйста, s'il vous plaît), faits par `scripts/gamma-local.py` à partir des audios Russtudy | Démonstration du format gamma en attendant les clips YouTube du laptop. |
 | Vidéos `public/videos`, `public/assets/video` | dépôt `Russtudy` | Promotion, partenaires | Hors e-learning. Non utilisées. |
 
-## 4. Parcours d'un short (25 à 60 s)
+## 4. Leçon animée (12 à 18 min)
+
+1. Un seul objet 3D reste à l'écran pendant toute la leçon. Chaque chapitre le transforme : la bouche articule un son, l'alphabet se réorganise, la carte trace le chemin d'une conversation, le cadran lit l'heure, la grille se remplit.
+2. La voix du cours dit chaque chapitre. Les sous-titres s'allument mot à mot. Les mots clés sortent de l'objet.
+3. La leçon donne le cadre. Les shorts liés donnent ensuite la répétition courte. La révision espacée fixe la mémoire.
+4. Ordre conseillé : leçon animée → shorts de la leçon → scène à compléter → révision.
+5. Les leçons du Français A1 ont une interface en russe : elles visent des russophones.
+
+## 5. Parcours d'un short (25 à 60 s)
 
 1. **Regarde.** La scène s'ouvre par un fondu en bruit. La voix du cours dit la phrase. Les mots s'allument.
 2. **Comprends.** La traduction apparaît. L'élève touche l'expression clé. Il lit le sens, la note d'usage, la prononciation.
@@ -34,7 +42,7 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 4. **Entends-le partout** (étape cible, données gamma). 2 à 3 extraits YouTube du même mot défilent dans la même scène, en texture vidéo WebGL.
 5. **Parle.** Écoute à 70 % de la vitesse. L'élève redit la phrase. La carte entre dans le carnet.
 
-## 5. Scènes à compléter
+## 6. Scènes à compléter
 
 1. Un dialogue devient une scène jouable.
 2. Avant chaque réplique de l'élève, la scène s'arrête. L'élève lit la traduction. Il choisit la phrase juste parmi 3.
@@ -42,13 +50,13 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 4. Les shorts d'un même thème forment aussi une scène : « Au café », « Se présenter ». La scène change de lieu à chaque réplique.
 5. Le score retenu : répliques justes du premier coup.
 
-## 6. Révision espacée
+## 7. Révision espacée
 
 1. Paliers : 15 min, 1 jour, 3 jours, 1 semaine, 1 mois, 3 mois, 5 mois.
 2. « Je sais » : palier suivant. « À revoir » : même palier. « Difficile » : retour à 15 min.
 3. La carte rejoue la phrase dans sa scène d'origine.
 
-## 7. Moteur de scène
+## 8. Moteur de scène
 
 1. Un seul canvas WebGL derrière toutes les vues. Un seul contexte. Faible coût batterie.
 2. Shader unique : cadrage « cover », profondeur estimée (luminance + hauteur), parallaxe au doigt ou au gyroscope.
@@ -58,16 +66,17 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 6. Une source peut être une photo ou une vidéo. Une vidéo est envoyée au GPU image par image.
 7. Sans WebGL : la photo s'affiche en CSS. Avec « réduire les animations » : la scène reste presque fixe.
 
-## 8. Prototype
+## 9. Prototype
 
 1. Dossier `prototype/`. Page statique, sans dépendance.
 2. `data.json` : 2 parcours (Russe A1 pour francophones, Français A1 pour anglophones), 50 shorts.
 3. Onglets : Fil, Scènes, Réviser, Profil.
 4. Progression dans le navigateur (localStorage). Aucun serveur.
 5. Pour régénérer les données : `node scripts/export-russtudy.mjs <chemin-du-dépôt-Russtudy>`.
-6. Pour lancer : `cd prototype && python3 -m http.server`, puis ouvrir `http://localhost:8000`.
+6. Pour copier les leçons animées : `node scripts/export-cours-anime.mjs <chemin-du-dépôt-Russtudy>`.
+7. Pour lancer : `cd prototype && python3 -m http.server`, puis ouvrir `http://localhost:8000`.
 
-## 9. Format d'un clip gamma (à brancher)
+## 10. Format d'un clip gamma (à brancher)
 
 ```json
 { "word": "ou", "lang": "fr",
@@ -82,11 +91,11 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 3. Le prototype lit déjà `media/gamma/manifest.json`. Il insère une diapositive vidéo tous les 4 shorts. Champ `slow` : la deuxième écoute, à ×0,8.
 4. Une vidéo s'affiche en cadrage « contain », sans déformation de profondeur. Le texte gravé reste net.
 
-## 10. Étapes suivantes
+## 11. Étapes suivantes
 
 1. Partager le dossier de sortie gamma avec cette session (Remote Control), ou pousser son manifeste sur GitHub.
 2. Corriger d'abord les phrases coupées signalées par la file gamma. Ne pas publier un clip coupé.
 3. Vérifier les droits des extraits YouTube avant toute mise en ligne publique.
-4. Lier chaque short à sa leçon animée Three.js (`cours-anime`).
+4. Ouvrir la leçon animée au chapitre qui enseigne l'expression du short (aujourd'hui : chapitre 1).
 5. Remplacer « Je l'ai dit » par une reconnaissance vocale dans l'application native.
 6. Synchroniser le carnet avec un compte (Neon), après le test.
