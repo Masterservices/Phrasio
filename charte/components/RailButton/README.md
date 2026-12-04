@@ -1,8 +1,8 @@
 # RailButton
 
-Bouton rond de 46 px posé sur la scène, à droite du short.
+Rail d'actions à droite du short : aimer, commenter, enregistrer au carnet, partager.
 
-1. Fond `scrim`, icône blanche, liseré blanc 22 %.
-2. Actif (`aria-pressed=true`) : fond `violet`.
-3. Étiquette courte sous le bouton : « Réécouter », « ×0,7 », « Carnet ».
-4. Toujours sur `night` ou sur une scène. Jamais sur `surface`.
+1. Icône blanche 28 px, compteur 12 px 700 dessous, ombre douce pour la lisibilité.
+2. Action faite : icône pleine.
+3. Au-dessus du rail : l'avatar du créateur ou le symbole Phrasio avec un « + ».
+4. Toujours sur la vidéo. Jamais sur un fond clair.

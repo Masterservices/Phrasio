@@ -11,17 +11,14 @@
   .art{position:absolute;top:0;left:480px;width:480px;height:288px;overflow:hidden}
   .art svg{display:block;width:480px;height:288px}
   .brand{fill:var(--violet)}
-  .deep{fill:var(--ink)}
-  .s-said{fill:var(--surface)}
-  .s-mute{fill:var(--surface);opacity:.5}
-  .tint{fill:var(--violet-soft)}
+  .light{fill:var(--violet-light)}
+  .sky{fill:var(--sky)}
+  .soft{fill:var(--violet-soft)}
   .key{fill:var(--yellow)}
-  .mute{fill:var(--on-violet);opacity:.55}
-  .said{fill:var(--on-violet)}
+  .white{fill:var(--on-violet)}
   .card{rx:var(--radius-lg)}
-  .sheet{rx:var(--radius-xl)}
   .words{position:absolute;left:var(--space-8);right:var(--space-8);bottom:var(--space-8);max-width:440px}
-  .name{margin:0;font-size:104px;line-height:.92;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .name{margin:0;font-size:104px;line-height:.92;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
   .tag{margin:var(--space-2) 0 0 4px;font-size:14px;line-height:20px;color:var(--ink-muted)}
 </style>
 </head>
@@ -30,27 +27,28 @@
 <div class="art" aria-hidden="true">
 <svg viewBox="0 0 480 288" width="480" height="288">
 <!--
-  blocks      violet 176×256 bled off the top (identity) · ink 256×200 (the scene screen; ink = night in light, flips in dark so it never vanishes) · violet-soft 176×80 (tint) · yellow only as one karaoke pill — ≈40% of 960×288
-  arrangement one tall violet slab with a night "screen" beside it, bottoms on one line space-8 above the edge, space-4 gutters
-  pattern     pills, from "pilules pour puces, boutons et mots karaoké": a subtitle written as pills on the night block (said = white, to come = white 55%, now = yellow), echoed as three pills cut into the slab
-  scales      pill height space-4 (rx 8 = half), pitch space-6, gutters space-4; corners radius-lg on blocks, radius-xl on the night screen
+  blocks      violet bubble 208×160 (identity, from the logo's front bubble) · sky bubble 176×144 behind it (the logo's back bubble) · violet-light slab 96×200 bled off the top · violet-soft disc 160 bleeding off the right (the soft background bubbles) — ≈40% of 960×288
+  arrangement the logo's two overlapping bubbles, enlarged, with satellites; bubble tail cut as a triangle from the violet bubble's lower-left corner
+  pattern     pills, from "surlignage de l'expression clé": a subtitle of white pills on the violet bubble, the key phrase one yellow pill; echoed by two pills on the slab
+  scales      pill height space-4 (rx 8 = half), gaps space-2, gutters space-4; corners radius-lg (24) on blocks
 -->
-<rect class="brand card" x="16" y="-24" width="176" height="256" rx="18"/>
-<rect class="tint card" x="16" y="248" width="176" height="64" rx="18"/>
-<rect class="deep sheet" x="208" y="56" width="256" height="200" rx="24"/>
-<rect class="said" x="40" y="176" width="56" height="16" rx="8"/>
-<rect class="key" x="104" y="176" width="64" height="16" rx="8"/>
-<rect class="mute" x="40" y="200" width="88" height="16" rx="8"/>
-<rect class="s-said" x="232" y="160" width="72" height="16" rx="8"/>
-<rect class="key" x="312" y="160" width="96" height="16" rx="8"/>
-<rect class="s-mute" x="232" y="184" width="40" height="16" rx="8"/>
-<rect class="s-mute" x="280" y="184" width="104" height="16" rx="8"/>
-<rect class="s-mute" x="232" y="216" width="136" height="8" rx="4"/>
+<rect class="light card" x="16" y="-24" width="96" height="200" rx="24"/>
+<rect class="white" x="32" y="120" width="48" height="16" rx="8" opacity=".55"/>
+<rect class="white" x="32" y="144" width="64" height="16" rx="8" opacity=".55"/>
+<circle class="soft" cx="456" cy="232" r="80"/>
+<rect class="sky card" x="272" y="32" width="176" height="144" rx="24"/>
+<rect class="brand card" x="128" y="72" width="208" height="160" rx="24"/>
+<path class="brand" d="M152 224 L136 264 L184 228 Z"/>
+<rect class="white" x="152" y="104" width="72" height="16" rx="8"/>
+<rect class="key" x="232" y="104" width="80" height="16" rx="8"/>
+<rect class="white" x="152" y="128" width="40" height="16" rx="8" opacity=".55"/>
+<rect class="white" x="200" y="128" width="96" height="16" rx="8" opacity=".55"/>
+<rect class="white" x="152" y="168" width="120" height="24" rx="12"/>
 </svg>
 </div>
 <div class="words">
 <h1 class="name">Phrasio</h1>
-<p class="tag">Regarde. Comprends. Réutilise. Parle !</p>
+<p class="tag">Apprenez une langue autrement.</p>
 </div>
 </div>
 </body>

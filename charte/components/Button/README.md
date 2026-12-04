@@ -1,9 +1,10 @@
 # Button
 
-Bouton pilule de 48 px pour l'action de l'écran.
+Bouton pilule de 48 px. Le bouton principal porte le dégradé violet de la maquette.
 
-1. **Primaire** (`violet`, texte `on-violet`) : une seule fois par écran. Exemple : « Commencer ».
-2. **Secondaire** (`violet-soft`, texte `violet-text`) : action d'appoint. Exemple : « Réécouter ».
-3. **Discret** (contour `ink-muted`) : refuser ou reporter. Exemple : « Plus tard ».
-4. Écrivez un verbe à l'infinitif ou à l'impératif. Deux mots au plus.
-5. Classes : `.ph-btn .ph-btn-primary | -secondary | -quiet`.
+1. **Principal** : dégradé `violet` → `violet-light`, texte `on-violet`, ombre `shadow-button`. Une fois par écran. Exemples : « Voir le contexte », « Voir mon parcours → ».
+2. Le texte blanc se place sur la partie violet foncé. Le dégradé reste à 35 % de violet plein au début.
+3. **Secondaire** : `violet-soft`, texte `violet-text`. Exemple : « Voir plus ».
+4. **Discret** : blanc, filet `line`. Exemple : « Plus tard ».
+5. Icône optionnelle : lecture devant, flèche derrière.
+6. Classes : `.ph-btn .ph-btn-primary | -secondary | -quiet`.
