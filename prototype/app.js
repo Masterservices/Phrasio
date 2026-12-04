@@ -465,6 +465,67 @@ function runReview(ids) {
   step();
 }
 
+/* ---------- explorer : recherche dans tout le parcours ---------- */
+// Chaque caractère reste à sa place : la mise en évidence retrouve la position du mot.
+const fold = (t) => [...String(t)].map((c) => (c.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase() || c)[0]).join('').replace(/ё/g, 'е');
+const EX_F = [['all', 'Tout'], ['short', 'Expressions'], ['video', 'Vidéos'], ['lesson', 'Leçons'], ['scene', 'Scènes']];
+let exQ = '', exF = 'all';
+function exItems() {
+  const out = deck.shorts.map((s) => ({ kind: 'short', id: s.id, title: s.key, sub: s.keyMeaning, thumb: DATA.bgs[s.bg]?.src, lines: s.lines,
+    text: [s.key, s.keyMeaning, s.theme, THEMES[s.theme] || '', ...s.lines.flatMap((l) => [l.text, l.tr])].join(' ') }));
+  for (const g of (DATA.gamma || []).filter((x) => x.deck === deck.id))
+    out.push({ kind: 'video', id: 'gamma:' + g.word, title: g.word, sub: `${g.meaning} · ${g.clips.length} phrases`, lines: g.clips, text: [g.word, g.meaning, ...g.clips.flatMap((c) => [c.text, c.tr])].join(' ') });
+  for (const l of (DATA.lessons || []).filter((x) => x.deck === deck.id))
+    out.push({ kind: 'lesson', id: l.id, title: l.title, sub: `${l.chapters} chapitres · ${l.minutes} min`, thumb: l.thumb, text: l.title });
+  for (const st of stories())
+    out.push({ kind: 'scene', id: st.id, title: st.title, sub: `${st.steps.length} répliques`, thumb: DATA.bgs[st.steps[0].s.bg]?.src, text: [st.title, ...st.steps.map((x) => x.s.key)].join(' ') });
+  return out;
+}
+const KIND = { short: 'Expression', video: 'Vidéo', lesson: 'Leçon animée', scene: 'Scène' };
+function hl(t, q) {
+  const i = q ? fold(t).indexOf(q) : -1;
+  return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+}
+function renderExploreResults() {
+  const q = fold(exQ.trim()), all = exItems();
+  const list = all.filter((x) => (exF === 'all' || x.kind === exF) && (!q || fold(x.text).includes(q)));
+  if (q) list.sort((a, b) => !fold(a.title).includes(q) - !fold(b.title).includes(q));
+  // Le mot est seulement dans une phrase : on montre cette phrase.
+  const subOf = (x) => {
+    if (!q || fold(x.title + ' ' + x.sub).includes(q) || !x.lines) return x.sub;
+    const l = x.lines.find((l) => fold(l.text + ' ' + l.tr).includes(q));
+    return l ? `${l.text} — ${l.tr}` : x.sub;
+  };
+  const n = list.length, word = { short: 'expression', video: 'vidéo', lesson: 'leçon', scene: 'scène' }[exF] || 'résultat';
+  $('#exRes').innerHTML = `<p class="ex-h" aria-live="polite">${q ? `Résultats : ${n} ${word}${n > 1 ? 's' : ''}` : `Tout le parcours : ${n} ${word}${n > 1 ? 's' : ''}`}</p>
+  ${n ? `<div class="list">${list.map((x) => `<button class="item" data-ex="${esc(x.kind)}" data-id="${esc(x.id)}">
+   <span class="thumb${x.thumb ? '' : ' vid'}"${x.thumb ? ` style="background-image:url('${esc(x.thumb)}')"` : ''}><span class="pl">${I.play}</span></span>
+   <span><span class="kind">${KIND[x.kind]}</span><b lang="${x.kind === 'lesson' || x.kind === 'scene' ? 'fr' : deck.target}">${hl(x.title, q)}</b><span>${hl(subOf(x), q)}</span></span><span></span></button>`).join('')}</div>`
+    : '<p class="lead">Aucun résultat. Essaie un autre mot, en français ou dans la langue apprise.</p>'}`;
+}
+function renderExplore() {
+  if (!$('#exQ')) {
+    $('#explore').innerHTML = `<div class="panel"><h2>Explorer</h2>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="exQ" type="text" enterkeyhint="search" placeholder="Une expression, un mot, un thème" aria-label="Rechercher" autocomplete="off"><button class="clr" id="exClr" aria-label="Effacer" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
+    <div class="filters" role="group" aria-label="Filtres">${EX_F.map(([k, n]) => `<button data-f="${k}" aria-pressed="${k === exF}">${n}</button>`).join('')}</div>
+    <div id="exRes"></div></div>`;
+    $('#exQ').value = exQ; $('#exClr').hidden = !exQ;
+    $('#exQ').addEventListener('input', (e) => { exQ = e.target.value; $('#exClr').hidden = !exQ; renderExploreResults(); });
+    $('#exClr').onclick = () => { exQ = ''; $('#exQ').value = ''; $('#exClr').hidden = true; renderExploreResults(); $('#exQ').focus(); };
+    $('#explore .filters').onclick = (e) => { const b = e.target.closest('[data-f]'); if (!b) return; exF = b.dataset.f; $('#explore .filters').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderExploreResults(); };
+    $('#exRes').onclick = (e) => {
+      const b = e.target.closest('[data-ex]'); if (!b) return;
+      const { ex, id } = b.dataset;
+      if (ex === 'lesson') return openLesson(id);
+      if (ex === 'scene') return playStory(stories().find((s) => s.id === id));
+      tab('feed');
+      const i = order.findIndex((s) => s.id === id);
+      if (i >= 0) { slideEl(i).scrollIntoView({ behavior: 'auto' }); activate(i); }
+    };
+  }
+  renderExploreResults();
+}
+
 /* ---------- profil ---------- */
 function renderProfile() {
   const today = P.days[dayKey(Date.now())] || 0, goal = 30, q = P.quiz.t ? Math.round(P.quiz.r / P.quiz.t * 100) : 0;
@@ -516,12 +577,13 @@ function tab(t) {
   $('.app').toggleAttribute('data-light', t !== 'feed');
   show(t);
   if (t === 'feed') { const i = cur; cur = -1; activate(Math.max(0, i)); }
+  if (t === 'explore') renderExplore();
   if (t === 'stories') renderStories();
   if (t === 'review') renderReview();
   if (t === 'profile') renderProfile();
 }
 $('.tabs').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) tab(b.dataset.tab); });
-function useDeck(i) { deck = DATA.decks[i]; P = prog(deck.id); store.last = i; persist(); buildFeed(); updateDue(); }
+function useDeck(i) { deck = DATA.decks[i]; P = prog(deck.id); $('#explore').innerHTML = ''; store.last = i; persist(); buildFeed(); updateDue(); }
 addEventListener('keydown', (e) => {
   if (!$('#feed').classList.contains('on') || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
   e.preventDefault();

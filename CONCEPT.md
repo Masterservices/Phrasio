@@ -70,7 +70,7 @@ Le short qui vous répond. Chaque phrase vit dans une scène. La scène attend v
 
 1. Dossier `prototype/`. Page statique, sans dépendance.
 2. `data.json` : 2 parcours (Russe A1 pour francophones, Français A1 pour anglophones), 50 shorts.
-3. Onglets : Fil, Scènes, Réviser, Profil.
+3. Onglets : Accueil (fil de shorts), Explorer (recherche dans les expressions, vidéos, leçons et scènes), Scènes, Réviser, Profil.
 4. Progression dans le navigateur (localStorage). Aucun serveur.
 5. Pour régénérer les données : `node scripts/export-russtudy.mjs <chemin-du-dépôt-Russtudy>`.
 6. Pour copier les leçons animées : `node scripts/export-cours-anime.mjs <chemin-du-dépôt-Russtudy>`.

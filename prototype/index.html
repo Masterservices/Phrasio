@@ -87,7 +87,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .rb[aria-pressed=true] i{background:var(--v)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .credit{position:absolute;left:18px;bottom:74px;font-size:10px;opacity:.6}
-.tabs{position:absolute;z-index:3;left:0;right:0;bottom:0;height:68px;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(transparent,rgba(13,10,26,.94) 40%);padding-bottom:6px}
+.tabs{position:absolute;z-index:3;left:0;right:0;bottom:0;height:68px;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(transparent,rgba(13,10,26,.94) 40%);padding-bottom:6px}
 .tab{display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;font-weight:600;opacity:.7;position:relative}
 .tab[aria-selected=true]{opacity:1;color:var(--y)}
 .badge{position:absolute;top:8px;left:calc(50% + 6px);background:var(--ko);color:#fff;border-radius:999px;font-size:10px;padding:0 5px;min-width:16px}
@@ -162,6 +162,23 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .grade button{background:none;min-height:0;color:#0e0b42;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600}
 .grade button::before{width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(100,57,252,.18);display:grid;place-items:center;font-size:26px;font-weight:800}
 .grade [data-g=hard]::before{content:"✕";color:#f03e3d}.grade [data-g=again]::before{content:"?";color:#faa122}.grade [data-g=known]::before{content:"✓";color:#40b780}
+/* Explorer */
+.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 8px 0 16px;height:50px;box-shadow:0 8px 24px rgba(100,57,252,.12);margin:10px 0 12px}
+.search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--ink);outline:none}
+.search input::placeholder{color:var(--mut);font-weight:500}
+.search:focus-within{box-shadow:0 0 0 2px var(--v),0 8px 24px rgba(100,57,252,.12)}
+.search .clr{width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
+.search .clr[hidden]{display:none}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.filters button{flex:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid transparent;color:var(--ink)}
+.filters button[aria-pressed=true]{background:#e8e3fe;border-color:var(--v);color:#5a2ef0}
+.ex-h{font-size:15px;font-weight:700;margin:0 0 10px}
+.panel .item .thumb{position:relative;display:grid;place-items:center}
+.thumb.vid{background:linear-gradient(135deg,var(--v),var(--v2))}
+.thumb .pl{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--v)}
+.thumb .pl svg{width:14px;height:14px;fill:currentColor;stroke:none}
+mark{background:var(--y);color:#0e0b42;border-radius:5px;padding:0 3px}
+.kind{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#5a2ef0}
 .lesson{position:absolute;inset:0;z-index:6;background:#07060c}
 .lesson[hidden]{display:none}
 .lesson iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -194,6 +211,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="fallback" id="fb"></div>
   <div class="view on" id="feed" aria-label="Fil de shorts"></div>
+  <div class="view" id="explore"></div>
   <div class="view" id="stories"></div>
   <div class="view" id="review"></div>
   <div class="view" id="profile"></div>
@@ -201,7 +219,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <div class="lesson" id="lesson" hidden><iframe title="Leçon animée" allow="autoplay; fullscreen"></iframe><button class="back" id="lessonClose" aria-label="Fermer la leçon"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="xp" id="xp" aria-live="polite"></div>
   <nav class="tabs" role="tablist" aria-label="Sections">
-   <button class="tab" role="tab" data-tab="feed" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Fil</button>
+   <button class="tab" role="tab" data-tab="feed" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+   <button class="tab" role="tab" data-tab="explore" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Explorer</button>
    <button class="tab" role="tab" data-tab="stories" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Scènes</button>
    <button class="tab" role="tab" data-tab="review" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Réviser<span class="badge" id="due" hidden></span></button>
    <button class="tab" role="tab" data-tab="profile" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</button>
