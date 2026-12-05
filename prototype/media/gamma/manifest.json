@@ -184,5 +184,1345 @@
     "source": "russtudy:l-addition#0"
    }
   ]
+ },
+ {
+  "word": "le",
+  "lang": "fr",
+  "deck": "francais-a1",
+  "meaning": "(не переводится), этот, тот · его, него",
+  "video": "media/gamma/fr/le.mp4",
+  "duration": 39.0,
+  "clips": [
+   {
+    "t": [
+     0.25,
+     2.63
+    ],
+    "text": "On veut que tu te lances en anglais le plus tôt possible",
+    "tr": "Мы хотим, чтобы ты как можно раньше начал говорить по-английски.",
+    "source": "youtube:3m-QI14J8ZU#199.68"
+   },
+   {
+    "t": [
+     3.08,
+     6.17
+    ],
+    "text": "J'irai chercher les papiers du divorce le plus tôt possible",
+    "tr": "Я как можно скорее пойду за документами о разводе.",
+    "source": "youtube:5WYcI1n7Lbg#5917.12"
+   },
+   {
+    "t": [
+     6.62,
+     12.4
+    ],
+    "text": "Profiter de sa jeunesse ou investir sur l'avenir le plus tôt possible.",
+    "tr": "Пользоваться молодостью или вкладываться в будущее как можно раньше.",
+    "source": "youtube:Bsge3eKl4Ic#0.0"
+   },
+   {
+    "t": [
+     12.85,
+     15.27
+    ],
+    "text": "Yo mec, tranquille la forme tout le monde, ça va bien.",
+    "tr": "Эй, чувак, всем привет, как дела, всё хорошо.",
+    "source": "youtube:KUOJVzeZx0c#303.16"
+   },
+   {
+    "t": [
+     15.72,
+     18.97
+    ],
+    "text": "Tout le monde craque.",
+    "tr": "Все срываются.",
+    "source": "youtube:pxu1MT4zR0c#3028.32"
+   },
+   {
+    "t": [
+     19.42,
+     20.4
+    ],
+    "text": "S'il n'y en a pas assez pour tout le monde",
+    "tr": "если на всех не хватит.",
+    "source": "youtube:NyTNsJhe5Hc#3372.48"
+   },
+   {
+    "t": [
+     20.85,
+     22.13
+    ],
+    "text": "Le chat dort",
+    "tr": "кот спит",
+    "source": "youtube:oilK1C19j5Q#33.82"
+   },
+   {
+    "t": [
+     22.58,
+     24.77
+    ],
+    "text": "Le chat dort, le chat dort.",
+    "tr": "Кот спит, кот спит.",
+    "source": "youtube:jSh87e4T2Ck#50.92"
+   },
+   {
+    "t": [
+     25.22,
+     27.6
+    ],
+    "text": "Le chat dort sur le vieux tapis.",
+    "tr": "Кот спит на старом ковре.",
+    "source": "youtube:rMjdW6_76_Y#1540.28"
+   },
+   {
+    "t": [
+     28.05,
+     30.57
+    ],
+    "text": "Comme j'aime le chocolat",
+    "tr": "Поскольку я люблю шоколад.",
+    "source": "youtube:atxVPtMaNlI#145.27"
+   },
+   {
+    "t": [
+     31.02,
+     32.6
+    ],
+    "text": "J'aime le chocolat",
+    "tr": "Я люблю шоколад.",
+    "source": "youtube:TNXO1S7Eh-w#12.14"
+   },
+   {
+    "t": [
+     33.05,
+     35.23
+    ],
+    "text": "Je le vois danser avec une autre.",
+    "tr": "Я вижу, как он танцует с другой.",
+    "source": "youtube:a-j9-z2y2Uo#162.96"
+   },
+   {
+    "t": [
+     35.68,
+     36.3
+    ],
+    "text": "Tu ne le vois pas ?",
+    "tr": "Ты что, его не видишь?",
+    "source": "youtube:4Fc4HhAKdBo#3182.44"
+   },
+   {
+    "t": [
+     36.75,
+     39.16
+    ],
+    "text": "Si je le vois juste comme ça, ça paraît.",
+    "tr": "Если я смотрю на это просто так, то заметно.",
+    "source": "youtube:cUooPsm8PyI#791.8"
+   }
+  ]
+ },
+ {
+  "word": "moi",
+  "lang": "fr",
+  "deck": "francais-a1",
+  "meaning": "я, меня, мне · лично я, а я",
+  "video": "media/gamma/fr/moi.mp4",
+  "duration": 34.4,
+  "clips": [
+   {
+    "t": [
+     0.25,
+     2.23
+    ],
+    "text": "Moi aussi, j'ai peur.",
+    "tr": "Мне тоже страшно.",
+    "source": "youtube:JXxZ18yA3dk#48.12"
+   },
+   {
+    "t": [
+     2.68,
+     5.0
+    ],
+    "text": "Moi aussi j'ai regardé mon téléphone",
+    "tr": "Я тоже смотрел(а) в свой телефон.",
+    "source": "youtube:nDS0EfzXDag#680.56"
+   },
+   {
+    "t": [
+     5.45,
+     6.37
+    ],
+    "text": "Et puis il y a moi aussi.",
+    "tr": "А ещё есть и я.",
+    "source": "youtube:UVT-F5a03B0#3217.48"
+   },
+   {
+    "t": [
+     6.82,
+     8.73
+    ],
+    "text": "Moi aussi, j’ai mal",
+    "tr": "Мне тоже больно.",
+    "source": "youtube:JXxZ18yA3dk#38.12"
+   },
+   {
+    "t": [
+     9.18,
+     10.97
+    ],
+    "text": "Les choses ne seront pas réglées entre toi et moi",
+    "tr": "Дела между тобой и мной не будут улажены.",
+    "source": "youtube:3S9Npg3_Aj0#319.72"
+   },
+   {
+    "t": [
+     11.42,
+     13.23
+    ],
+    "text": "Non, mais tu as même osé embrasser Drucer entre toi et moi.",
+    "tr": "Ну нет, ты даже осмелился поцеловать Друсера, между нами говоря.",
+    "source": "youtube:t1wX3e4sLf8#4303.64"
+   },
+   {
+    "t": [
+     13.68,
+     15.43
+    ],
+    "text": "Entre toi et moi,",
+    "tr": "Между нами говоря,",
+    "source": "youtube:GeSO9TKPhCM#1.52"
+   },
+   {
+    "t": [
+     15.88,
+     17.2
+    ],
+    "text": "Et toi, tu viens avec moi.",
+    "tr": "А ты со мной пойдёшь.",
+    "source": "youtube:VdFXjLwPy2o#628.96"
+   },
+   {
+    "t": [
+     17.65,
+     18.9
+    ],
+    "text": "Viens avec moi.",
+    "tr": "Пойдём со мной.",
+    "source": "youtube:3M75mhw9JBU#0.28"
+   },
+   {
+    "t": [
+     19.35,
+     19.87
+    ],
+    "text": "Viens avec moi",
+    "tr": "Пойдём со мной.",
+    "source": "youtube:J730FPrVp68#3165.82"
+   },
+   {
+    "t": [
+     20.32,
+     21.23
+    ],
+    "text": "Viens avec moi",
+    "tr": "Пойдём со мной.",
+    "source": "youtube:i5EGN2ZyEA0#99.16"
+   },
+   {
+    "t": [
+     21.68,
+     24.33
+    ],
+    "text": "Puisque tu es déjà là, viens avec moi sur scène.",
+    "tr": "Раз ты уже здесь, пойдём со мной на сцену.",
+    "source": "youtube:-hN0vQO0864#5155.68"
+   },
+   {
+    "t": [
+     24.78,
+     26.03
+    ],
+    "text": "Croyez moi je pars",
+    "tr": "Поверьте мне, я ухожу.",
+    "source": "youtube:gVpTA1r1iHw#3108.13"
+   },
+   {
+    "t": [
+     26.48,
+     27.16
+    ],
+    "text": "Moi, je pars avec 10000.",
+    "tr": "Я ухожу с десятью тысячами.",
+    "source": "youtube:bL_LmmUV3A0#7344.6"
+   },
+   {
+    "t": [
+     27.61,
+     30.53
+    ],
+    "text": "Tu restes, moi je pars.",
+    "tr": "Ты остаёшься, а я ухожу.",
+    "source": "youtube:U7qLEB7JGsM#61.56"
+   },
+   {
+    "t": [
+     30.98,
+     31.23
+    ],
+    "text": "Même moi je pars.",
+    "tr": "Даже я ухожу.",
+    "source": "youtube:Mskc0Q_Abpw#1761.64"
+   },
+   {
+    "t": [
+     31.68,
+     34.6
+    ],
+    "text": "Tu restes, moi je pars.",
+    "tr": "Ты остаёшься, а я ухожу.",
+    "source": "youtube:U7qLEB7JGsM#61.56"
+   }
+  ]
+ },
+ {
+  "word": "être",
+  "lang": "fr",
+  "deck": "francais-a1",
+  "meaning": "быть, являться, находиться · находиться, быть (где-то)",
+  "video": "media/gamma/fr/etre.mp4",
+  "duration": 29.95,
+  "clips": [
+   {
+    "t": [
+     0.25,
+     2.63
+    ],
+    "text": "Je suis là",
+    "tr": "Я здесь.",
+    "source": "youtube:42k6AoMEnrg#120.08"
+   },
+   {
+    "t": [
+     3.08,
+     3.63
+    ],
+    "text": "Je suis là",
+    "tr": "Я здесь.",
+    "source": "youtube:zkQ7xy3Iex0#21.8"
+   },
+   {
+    "t": [
+     4.08,
+     4.73
+    ],
+    "text": "Je suis là",
+    "tr": "Я здесь.",
+    "source": "youtube:arxWZntTw8g#4221.49"
+   },
+   {
+    "t": [
+     5.18,
+     5.4
+    ],
+    "text": "Je suis là",
+    "tr": "Я здесь.",
+    "source": "youtube:Ix3WcDOE5Ss#1369.0"
+   },
+   {
+    "t": [
+     5.85,
+     6.1
+    ],
+    "text": "Je suis là",
+    "tr": "Я здесь.",
+    "source": "youtube:6j8HKoxeYkU#4888.72"
+   },
+   {
+    "t": [
+     6.55,
+     6.83
+    ],
+    "text": "Je suis là",
+    "tr": "Я здесь.",
+    "source": "youtube:6j8HKoxeYkU#2527.72"
+   },
+   {
+    "t": [
+     7.28,
+     8.3
+    ],
+    "text": "Je suis là",
+    "tr": "Я здесь.",
+    "source": "youtube:42k6AoMEnrg#106.56"
+   },
+   {
+    "t": [
+     8.75,
+     9.57
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:WARLGfkeWlw#290.76"
+   },
+   {
+    "t": [
+     10.02,
+     10.43
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:5et-5tipydQ#340.26"
+   },
+   {
+    "t": [
+     10.88,
+     11.33
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:EM1OviNL2Ww#2037.36"
+   },
+   {
+    "t": [
+     11.78,
+     13.1
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:eGYMtGkHeek#10.28"
+   },
+   {
+    "t": [
+     13.55,
+     13.93
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:WRs-4rsTuEc#9910.4"
+   },
+   {
+    "t": [
+     14.38,
+     14.93
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:EPj82JXeXRg#0.0"
+   },
+   {
+    "t": [
+     15.38,
+     15.7
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:N-3VffJZtH0#665.32"
+   },
+   {
+    "t": [
+     16.15,
+     18.06
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:XWjuwIzvmQw#4.64"
+   },
+   {
+    "t": [
+     18.51,
+     18.83
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:NpSA7Nw3q-Q#764.1"
+   },
+   {
+    "t": [
+     19.28,
+     19.53
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:9DN5RZHoxow#10371.42"
+   },
+   {
+    "t": [
+     19.98,
+     20.46
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:7gPrNpHaFX8#108.87"
+   },
+   {
+    "t": [
+     20.91,
+     22.26
+    ],
+    "text": "Je ne suis pas sûr",
+    "tr": "Я не уверен.",
+    "source": "youtube:pXB8zBPU4ok#13.2"
+   },
+   {
+    "t": [
+     22.71,
+     24.43
+    ],
+    "text": "Je devrais déjà être en train de massacrer des flics",
+    "tr": "Я уже должен был бы расправляться с полицейскими.",
+    "source": "youtube:BgWfleXe2vg#26.0"
+   },
+   {
+    "t": [
+     24.88,
+     25.9
+    ],
+    "text": "Tu crois être en train de respirer",
+    "tr": "Ты думаешь, ты дышишь?",
+    "source": "youtube:APUqSLm3uZI#1411.49"
+   },
+   {
+    "t": [
+     26.35,
+     27.96
+    ],
+    "text": "Je dois être en train de rêver",
+    "tr": "Должно быть, мне это снится.",
+    "source": "youtube:Z_PQGJpS0N4#12145.68"
+   },
+   {
+    "t": [
+     28.41,
+     28.83
+    ],
+    "text": "Fallait y être",
+    "tr": "Надо было там быть.",
+    "source": "youtube:Gmm70QXRbYU#2918.4"
+   },
+   {
+    "t": [
+     29.28,
+     30.43
+    ],
+    "text": "Qui s'invite sans y être convié",
+    "tr": "который напрашивается туда без приглашения.",
+    "source": "youtube:D52jFLARgjU#2167.4"
+   }
+  ]
+ },
+ {
+  "word": "de",
+  "lang": "fr",
+  "deck": "francais-a1",
+  "meaning": "(род. пад.), из, от · (не переводится), немного",
+  "video": "media/gamma/fr/de.mp4",
+  "duration": 30.36,
+  "clips": [
+   {
+    "t": [
+     0.25,
+     1.17
+    ],
+    "text": "Fait semblant de faire des élections de temps en temps",
+    "tr": "Делает вид, что проводит выборы время от времени.",
+    "source": "youtube:0RXUr7DeXRE#4233.76"
+   },
+   {
+    "t": [
+     1.62,
+     2.17
+    ],
+    "text": "On passe de temps en temps",
+    "tr": "Мы время от времени заходим.",
+    "source": "youtube:vz6hkmD3qXM#2066.35"
+   },
+   {
+    "t": [
+     2.62,
+     4.63
+    ],
+    "text": "Regarde autour de toi de temps en temps de cette façon",
+    "tr": "Время от времени поглядывай вокруг себя таким образом.",
+    "source": "youtube:2xPIg_ru0kQ#440.83"
+   },
+   {
+    "t": [
+     5.08,
+     6.13
+    ],
+    "text": "Il m'arrive encore de le lire de temps en temps",
+    "tr": "Мне всё ещё иногда случается его читать.",
+    "source": "youtube:mWKnN6-DCnI#252.96"
+   },
+   {
+    "t": [
+     6.58,
+     8.63
+    ],
+    "text": "Élèves pouvaient pas faire du sport normal de temps en temps",
+    "tr": "Ученики не могли нормально заниматься спортом время от времени.",
+    "source": "youtube:abgjywKbpLQ#11.24"
+   },
+   {
+    "t": [
+     9.08,
+     11.73
+    ],
+    "text": "Tu as tendance à exagérer parfois seulement de temps en temps.",
+    "tr": "У тебя бывает склонность преувеличивать, но лишь время от времени.",
+    "source": "youtube:1TTFG2cF0pA#524.64"
+   },
+   {
+    "t": [
+     12.18,
+     14.43
+    ],
+    "text": "N'hésitez pas donc à acheter le livre de marie",
+    "tr": "Так что не стесняйтесь купить книгу Мари.",
+    "source": "youtube:MO1JasGtazg#2590.27"
+   },
+   {
+    "t": [
+     14.88,
+     17.6
+    ],
+    "text": "Il y a des mains qui distribuent des cartes sur une table de bois",
+    "tr": "Есть руки, которые раздают карты на деревянном столе.",
+    "source": "youtube:Yw9ER-MLTHM#0.0"
+   },
+   {
+    "t": [
+     18.05,
+     19.06
+    ],
+    "text": "Beaucoup de gens ne vont pas au cinéma",
+    "tr": "Многие люди не ходят в кино.",
+    "source": "youtube:APUqSLm3uZI#223.35"
+   },
+   {
+    "t": [
+     19.52,
+     21.0
+    ],
+    "text": "C'est vrai qu'ils connaissait beaucoup de gens à Bruxelles",
+    "tr": "Это правда, что они знали много людей в Брюсселе.",
+    "source": "youtube:Vrz-VdPCEPA#4291.82"
+   },
+   {
+    "t": [
+     21.45,
+     22.96
+    ],
+    "text": "Il y a beaucoup de gens différents",
+    "tr": "Там много разных людей.",
+    "source": "youtube:RxeRjdUe9pg#172.92"
+   },
+   {
+    "t": [
+     23.41,
+     24.13
+    ],
+    "text": "Je viens de Lyon",
+    "tr": "Я из Лиона.",
+    "source": "youtube:mO9bw5atEpY#450.36"
+   },
+   {
+    "t": [
+     24.58,
+     25.4
+    ],
+    "text": "Je viens de Lyon",
+    "tr": "Я из Лиона.",
+    "source": "youtube:pQ1jpUyYySg#55.16"
+   },
+   {
+    "t": [
+     25.85,
+     26.6
+    ],
+    "text": "Je viens de Lyon",
+    "tr": "Я из Лиона.",
+    "source": "youtube:Et4oVpzL8Wg#282.79"
+   },
+   {
+    "t": [
+     27.05,
+     27.83
+    ],
+    "text": "Je viens de Lyon",
+    "tr": "Я из Лиона.",
+    "source": "youtube:Et4oVpzL8Wg#97.9"
+   },
+   {
+    "t": [
+     28.28,
+     29.03
+    ],
+    "text": "Je viens de Lyon",
+    "tr": "Я из Лиона.",
+    "source": "youtube:pQ1jpUyYySg#262.53"
+   },
+   {
+    "t": [
+     29.48,
+     30.4
+    ],
+    "text": "Je viens de Lyon",
+    "tr": "Я из Лиона.",
+    "source": "youtube:mO9bw5atEpY#83.84"
+   }
+  ]
+ },
+ {
+  "word": "la personne",
+  "lang": "fr",
+  "deck": "francais-a1",
+  "meaning": "человек, лицо, личность · никто, ни один человек",
+  "video": "media/gamma/fr/la-personne.mp4",
+  "duration": 30.54,
+  "clips": [
+   {
+    "t": [
+     0.25,
+     1.73
+    ],
+    "text": "Je voudrais y aller et leur dire en personne",
+    "tr": "Я хотел бы поехать туда и сказать им лично.",
+    "source": "youtube:9I5t8T6ijZQ#4619.64"
+   },
+   {
+    "t": [
+     2.18,
+     3.6
+    ],
+    "text": "Je ne voudrais pas rencontrer en personne",
+    "tr": "Я бы не хотел встречаться лично.",
+    "source": "youtube:Fc2o1m1Bq30#1267.7"
+   },
+   {
+    "t": [
+     4.05,
+     7.3
+    ],
+    "text": "Albert Einstein en personne acceptera de rédiger la préface",
+    "tr": "Альберт Эйнштейн лично согласится написать предисловие.",
+    "source": "youtube:JraqXVePOpQ#554.88"
+   },
+   {
+    "t": [
+     7.75,
+     9.2
+    ],
+    "text": "Quand ils se voient enfin en personne",
+    "tr": "Когда они наконец встречаются лично.",
+    "source": "youtube:pvlsp5lp7dA#3266.63"
+   },
+   {
+    "t": [
+     9.65,
+     11.43
+    ],
+    "text": "Je préfère vous expliquer en personne.",
+    "tr": "Я предпочитаю объяснить вам лично.",
+    "source": "youtube:xXHtogksmDU#775.88"
+   },
+   {
+    "t": [
+     11.88,
+     12.97
+    ],
+    "text": "Pas en personne.",
+    "tr": "Не лично.",
+    "source": "youtube:vaabl5CAd0w#4421.36"
+   },
+   {
+    "t": [
+     13.42,
+     15.17
+    ],
+    "text": "Qu'est ce que c'est qu'une personne morale",
+    "tr": "Что такое юридическое лицо?",
+    "source": "youtube:44d56p77WtE#11.03"
+   },
+   {
+    "t": [
+     15.62,
+     16.83
+    ],
+    "text": "Des personnes morales.",
+    "tr": "Юридические лица.",
+    "source": "youtube:J16RLOiJA3k#160.7"
+   },
+   {
+    "t": [
+     17.28,
+     19.43
+    ],
+    "text": "Ce qui distingue une personne morale d'une personne physique",
+    "tr": "Что отличает юридическое лицо от физического лица.",
+    "source": "youtube:V9496yjmGp4#2.4"
+   },
+   {
+    "t": [
+     19.88,
+     21.7
+    ],
+    "text": "Si laassocié est une personne morale",
+    "tr": "Если участник является юридическим лицом.",
+    "source": "youtube:Z3mtGsXN16g#38.2"
+   },
+   {
+    "t": [
+     22.15,
+     26.86
+    ],
+    "text": "Contrat entre associé devient une vraie personne morale",
+    "tr": "Договор между компаньонами становится настоящим юридическим лицом.",
+    "source": "youtube:d3pyZfQEvuM#47.52"
+   },
+   {
+    "t": [
+     27.32,
+     30.57
+    ],
+    "text": "La création d'une personne morale est une fiction",
+    "tr": "Создание юридического лица — это юридическая фикция.",
+    "source": "youtube:ILcC0NsOmTE#14.57"
+   }
+  ]
+ },
+ {
+  "word": "я",
+  "lang": "ru",
+  "deck": "russe-a1",
+  "meaning": "je, moi",
+  "video": "media/gamma/ru/ya.mp4",
+  "duration": 31.78,
+  "clips": [
+   {
+    "t": [
+     0.25,
+     0.97
+    ],
+    "text": "Я сам банкрот.",
+    "tr": "Je suis moi-même en faillite.",
+    "source": "youtube:n9H76Fb__oc#7487.47"
+   },
+   {
+    "t": [
+     1.42,
+     2.13
+    ],
+    "text": "Я сам.",
+    "tr": "Moi-même.",
+    "source": "youtube:ZFxnX4BjPBI#6.44"
+   },
+   {
+    "t": [
+     2.58,
+     3.3
+    ],
+    "text": "Я сам.",
+    "tr": "Moi-même.",
+    "source": "youtube:ZFxnX4BjPBI#6.44"
+   },
+   {
+    "t": [
+     3.75,
+     4.6
+    ],
+    "text": "Я сам это сделаю.",
+    "tr": "Je le ferai moi-même.",
+    "source": "youtube:6RfjTKYmHQo#3900.83"
+   },
+   {
+    "t": [
+     5.05,
+     5.23
+    ],
+    "text": "Я сам её издам.",
+    "tr": "Je la publierai moi-même.",
+    "source": "youtube:q1Fudjf-4QA#1378.55"
+   },
+   {
+    "t": [
+     5.68,
+     6.77
+    ],
+    "text": "Да я сам.",
+    "tr": "Oui, moi-même.",
+    "source": "youtube:kkGGTi_B5SU#1720.92"
+   },
+   {
+    "t": [
+     7.21,
+     8.16
+    ],
+    "text": "Я сам доложу боссу.",
+    "tr": "Je ferai moi-même mon rapport au patron.",
+    "source": "youtube:LUd4d0ZqKD0#3357.62"
+   },
+   {
+    "t": [
+     8.62,
+     8.87
+    ],
+    "text": "Я сам видел.",
+    "tr": "Je l'ai vu moi-même.",
+    "source": "youtube:J1fQ8U9AFoc#377.28"
+   },
+   {
+    "t": [
+     9.31,
+     9.8
+    ],
+    "text": "Я сам.",
+    "tr": "Moi-même.",
+    "source": "youtube:cMVEBM00yZc#25.16"
+   },
+   {
+    "t": [
+     10.25,
+     11.46
+    ],
+    "text": "Да я сам.",
+    "tr": "Oui, moi-même.",
+    "source": "youtube:cMVEBM00yZc#46.72"
+   },
+   {
+    "t": [
+     11.91,
+     13.26
+    ],
+    "text": "Дети Володи, с которыми я живу",
+    "tr": "les enfants de Volodia, avec qui je vis.",
+    "source": "youtube:OC_-jJd13rg#5322.76"
+   },
+   {
+    "t": [
+     13.71,
+     17.0
+    ],
+    "text": "У меня дома я живу одна",
+    "tr": "Chez moi, je vis seule.",
+    "source": "youtube:WPU6OVP10LM#6843.16"
+   },
+   {
+    "t": [
+     17.45,
+     19.33
+    ],
+    "text": "Что я живу в пряничном домике.",
+    "tr": "Que je vis dans une maison en pain d'épices.",
+    "source": "youtube:M3xHZ5Upc-s#1550.41"
+   },
+   {
+    "t": [
+     19.78,
+     20.43
+    ],
+    "text": "Я живу с эльфами.",
+    "tr": "Je vis avec des elfes.",
+    "source": "youtube:0PEfSsq2mNk#2523.72"
+   },
+   {
+    "t": [
+     20.88,
+     21.23
+    ],
+    "text": "Узнал, где я живу.",
+    "tr": "Ce sale con a découvert où j'habite.",
+    "source": "youtube:sw0m8qbLsRQ#618.0"
+   },
+   {
+    "t": [
+     21.68,
+     23.1
+    ],
+    "text": "Зачем я живу сейчас?",
+    "tr": "Pourquoi est-ce que je vis maintenant ?",
+    "source": "youtube:ug0QWvv1DvI#7398.6"
+   },
+   {
+    "t": [
+     23.55,
+     25.56
+    ],
+    "text": "Моя жизнь, которую я живу сейчас",
+    "tr": "ma vie, celle que je mène maintenant",
+    "source": "youtube:MHB2lYGkrQ0#793.44"
+   },
+   {
+    "t": [
+     26.01,
+     27.6
+    ],
+    "text": "Я живу здесь уже 20 лет.",
+    "tr": "Je vis ici depuis 20 ans.",
+    "source": "youtube:H_ikMgim0HQ#38.16"
+   },
+   {
+    "t": [
+     28.05,
+     28.53
+    ],
+    "text": "Я живу в доме.",
+    "tr": "Je vis dans une maison.",
+    "source": "youtube:3qsgkYSTRBs#19103.8"
+   },
+   {
+    "t": [
+     28.98,
+     30.13
+    ],
+    "text": "Я живу в доме",
+    "tr": "je vis dans une maison.",
+    "source": "youtube:sOvKlG-OKiU#20301.12"
+   },
+   {
+    "t": [
+     30.58,
+     31.16
+    ],
+    "text": "Я живу один.",
+    "tr": "Je vis seul.",
+    "source": "youtube:fX8Ai2FSZSk#8754.8"
+   },
+   {
+    "t": [
+     31.61,
+     32.16
+    ],
+    "text": "Это я сказал.",
+    "tr": "C'est moi qui ai dit cela.",
+    "source": "youtube:Ck45o2pzJB8#3337.28"
+   }
+  ]
+ },
+ {
+  "word": "ты",
+  "lang": "ru",
+  "deck": "russe-a1",
+  "meaning": "tu, toi",
+  "video": "media/gamma/ru/ty.mp4",
+  "duration": 33.56,
+  "clips": [
+   {
+    "t": [
+     0.25,
+     1.6
+    ],
+    "text": "На ты или на вы, во-первых?",
+    "tr": "Tutoiement ou vouvoiement, d'abord ?",
+    "source": "youtube:QWTBe8UW98E#280.09"
+   },
+   {
+    "t": [
+     2.05,
+     4.33
+    ],
+    "text": "На ты, на ты, на ты.",
+    "tr": "On se tutoie, on se tutoie, on se tutoie.",
+    "source": "youtube:Tkokii0swD0#29.24"
+   },
+   {
+    "t": [
+     4.78,
+     6.27
+    ],
+    "text": "Давай на ты.",
+    "tr": "Tutoyons-nous.",
+    "source": "youtube:ZZB24wZXwPY#123.29"
+   },
+   {
+    "t": [
+     6.72,
+     7.37
+    ],
+    "text": "Почему на ты?",
+    "tr": "Pourquoi se tutoie-t-on ?",
+    "source": "youtube:dKxP7ulhiSg#253.72"
+   },
+   {
+    "t": [
+     7.82,
+     13.3
+    ],
+    "text": "Можно на ты",
+    "tr": "On peut se tutoyer.",
+    "source": "youtube:AetSA6Ld3yQ#4886.54"
+   },
+   {
+    "t": [
+     13.75,
+     14.4
+    ],
+    "text": "И ты, и я.",
+    "tr": "Autant toi que moi.",
+    "source": "youtube:kfV7Z9mwQVo#6246.36"
+   },
+   {
+    "t": [
+     14.85,
+     15.93
+    ],
+    "text": "В семье были только ты и я",
+    "tr": "Dans la famille, il n'y avait que toi et moi.",
+    "source": "youtube:in_CJt-oXfA#3592.72"
+   },
+   {
+    "t": [
+     16.38,
+     19.17
+    ],
+    "text": "Это ты и я.",
+    "tr": "C'est toi et moi.",
+    "source": "youtube:aSXjkQ-PgH0#46.52"
+   },
+   {
+    "t": [
+     19.62,
+     20.43
+    ],
+    "text": "Только ты и я.",
+    "tr": "Seulement toi et moi.",
+    "source": "youtube:y671y7j-FkI#30475.72"
+   },
+   {
+    "t": [
+     20.88,
+     25.03
+    ],
+    "text": "Лето не кончается, пока мы вместе дышим в этом мире только ты и я",
+    "tr": "L'été ne finit pas tant que nous respirons ensemble dans ce monde, toi et moi seuls.",
+    "source": "youtube:UWNydeXlBos#60.44"
+   },
+   {
+    "t": [
+     25.48,
+     26.17
+    ],
+    "text": "Ты куда идешь",
+    "tr": "Où vas-tu ?",
+    "source": "youtube:sE-yF7_khRc#2074.64"
+   },
+   {
+    "t": [
+     26.62,
+     27.6
+    ],
+    "text": "Ты куда идёшь?",
+    "tr": "Où vas-tu ?",
+    "source": "youtube:qdVeuN-5jJo#6163.46"
+   },
+   {
+    "t": [
+     28.05,
+     29.1
+    ],
+    "text": "Ты куда идёшь?",
+    "tr": "Où vas-tu ?",
+    "source": "youtube:rgnXydO9IWw#7.96"
+   },
+   {
+    "t": [
+     29.55,
+     30.23
+    ],
+    "text": "Ты куда идёшь?",
+    "tr": "Où vas-tu ?",
+    "source": "youtube:aVHA7-kRrTY#19151.16"
+   },
+   {
+    "t": [
+     30.68,
+     31.3
+    ],
+    "text": "Ты куда идёшь?",
+    "tr": "Où vas-tu ?",
+    "source": "youtube:nI1D6D30vu4#1389.51"
+   }
+  ]
+ },
+ {
+  "word": "что",
+  "lang": "ru",
+  "deck": "russe-a1",
+  "meaning": "que, quoi · que, ce que",
+  "video": "media/gamma/ru/chto.mp4",
+  "duration": 32.21,
+  "clips": [
+   {
+    "t": [
+     0.25,
+     1.5
+    ],
+    "text": "Ты не взял бы что ли",
+    "tr": "Tu n'aurais pas pris, ou quoi ?",
+    "source": "youtube:Vy7Dmj_voBE#303.89"
+   },
+   {
+    "t": [
+     1.95,
+     2.3
+    ],
+    "text": "Ты приболел что ли",
+    "tr": "Tu es un peu malade, ou quoi ?",
+    "source": "youtube:JAq5o0U0e2g#2041.08"
+   },
+   {
+    "t": [
+     2.75,
+     4.17
+    ],
+    "text": "Наташка что ли",
+    "tr": "C'est Natacha, c'est ça ?",
+    "source": "youtube:HWpFpnlCTbo#2272.36"
+   },
+   {
+    "t": [
+     4.62,
+     6.2
+    ],
+    "text": "Голубки знакомы что ли",
+    "tr": "Les tourtereaux, vous vous connaissez, ou quoi ?",
+    "source": "youtube:AYy_4xe88pc#3612.8"
+   },
+   {
+    "t": [
+     6.65,
+     7.93
+    ],
+    "text": "Я ни за что здесь не останусь",
+    "tr": "Je ne resterai pour rien au monde ici.",
+    "source": "youtube:-xmwQI1fHe0#2238.36"
+   },
+   {
+    "t": [
+     8.38,
+     9.03
+    ],
+    "text": "Ни за что",
+    "tr": "Jamais de la vie.",
+    "source": "youtube:hBSBFBT9NTE#4444.92"
+   },
+   {
+    "t": [
+     9.48,
+     10.0
+    ],
+    "text": "Ни за что",
+    "tr": "Jamais de la vie.",
+    "source": "youtube:c9XFSyHt_BQ#10957.24"
+   },
+   {
+    "t": [
+     10.45,
+     12.06
+    ],
+    "text": "Что касается скептиков то они уверены",
+    "tr": "En ce qui concerne les sceptiques, eux, ils sont sûrs.",
+    "source": "youtube:sOKoEHV-JvQ#83.76"
+   },
+   {
+    "t": [
+     12.51,
+     13.36
+    ],
+    "text": "Что касается её",
+    "tr": "En ce qui la concerne ?",
+    "source": "youtube:w-MrFloETsc#1007.1"
+   },
+   {
+    "t": [
+     13.81,
+     15.66
+    ],
+    "text": "Что касается ума Тяньцы ещё не факт",
+    "tr": "Pour ce qui est de l'intelligence, ce n'est pas encore sûr pour Tianci.",
+    "source": "youtube:1KktuLFU3tE#2513.32"
+   },
+   {
+    "t": [
+     16.11,
+     17.5
+    ],
+    "text": "Что касается документов",
+    "tr": "En ce qui concerne les documents.",
+    "source": "youtube:CGubnJJZCwU#20920.72"
+   },
+   {
+    "t": [
+     17.95,
+     19.36
+    ],
+    "text": "Что ты делаешь со мной",
+    "tr": "Qu'est-ce que tu me fais ?",
+    "source": "youtube:Sz4Ebkom6S0#0.0"
+   },
+   {
+    "t": [
+     19.81,
+     21.06
+    ],
+    "text": "Как стать номером один в том что ты делаешь",
+    "tr": "Comment devenir numéro un dans ce que tu fais ?",
+    "source": "youtube:N4xzeot7iq4#183.2"
+   },
+   {
+    "t": [
+     21.51,
+     22.23
+    ],
+    "text": "Что ты делаеш",
+    "tr": "Qu'est-ce que tu fais ?",
+    "source": "youtube:duRqAPa951s#1259.28"
+   },
+   {
+    "t": [
+     22.68,
+     23.5
+    ],
+    "text": "Что ты делаешь",
+    "tr": "Qu'est-ce que tu fais ?",
+    "source": "youtube:MyXeZPAEkEY#115.28"
+   },
+   {
+    "t": [
+     23.95,
+     26.43
+    ],
+    "text": "Что они смогут описать что это такое",
+    "tr": "Ce qu'ils pourront décrire, ce que c'est.",
+    "source": "youtube:j9ybkHh2tgM#3931.12"
+   },
+   {
+    "t": [
+     26.88,
+     27.6
+    ],
+    "text": "Ты знаешь что это такое",
+    "tr": "Tu sais ce que c'est ?",
+    "source": "youtube:NpTwcmXdcGo#9470.6"
+   },
+   {
+    "t": [
+     28.05,
+     29.7
+    ],
+    "text": "Что это такое",
+    "tr": "Qu'est-ce que c'est ?",
+    "source": "youtube:Wd88YJYtuJM#3513.0"
+   },
+   {
+    "t": [
+     30.15,
+     32.36
+    ],
+    "text": "Что это такое",
+    "tr": "Qu'est-ce que c'est ?",
+    "source": "youtube:0stowI57aR8#859.3"
+   }
+  ]
  }
 ]
